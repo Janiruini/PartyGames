@@ -1,4 +1,4 @@
-# Krawallkiste
+# PartyGames
 
 Partyspiele im Browser. Einer startet den Server am PC, alle anderen kommen per Link oder 4-stelligem Code dazu.
 

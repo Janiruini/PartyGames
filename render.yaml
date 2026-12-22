@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: krawallkiste
+    name: partygames-online
     runtime: docker
     plan: free
     region: frankfurt

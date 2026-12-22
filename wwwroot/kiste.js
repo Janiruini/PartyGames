@@ -101,7 +101,7 @@ const Kiste = (() => {
   }
 
   function kopf(mitte = '') {
-    return `<header class="kopf"><span class="marke">${stand ? 'Krawallkiste' : ''}</span>${mitte}<span class="kopf-knoepfe">
+    return `<header class="kopf"><span class="marke">${stand ? 'PartyGames' : ''}</span>${mitte}<span class="kopf-knoepfe">
       <button class="leise" data-tu="licht" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button>
       ${stand ? '<button class="leise" data-tu="gehen">Raus</button>' : ''}</span></header>`;
   }
@@ -116,7 +116,7 @@ const Kiste = (() => {
       name: 'start', grund: 'start',
       html: `${kopf()}<main class="teilung">
         <section class="oben start-oben">
-          <h1 class="logo"><span>Krawall</span><span>kiste</span></h1>
+          <h1 class="logo"><span>Party</span><span>Games</span></h1>
           <div class="bande" aria-hidden="true">${[0, 81, 34, 67, 52].map(n => Figuren.bild(n)).join('')}</div>
         </section>
         <section class="unten">
@@ -212,7 +212,7 @@ const Kiste = (() => {
   aktionen.teilen = async () => {
     const url = link();
     try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'Krawallkiste', text: `Komm in die Runde, Code ${stand.code}`, url }); return; }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'PartyGames', text: `Komm in die Runde, Code ${stand.code}`, url }); return; }
       await navigator.clipboard.writeText(url);
       melden('Link kopiert.');
     } catch (e) {

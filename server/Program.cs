@@ -51,7 +51,7 @@ _ = Task.Run(async () =>
 
 await app.StartAsync();
 if (!nurLokal) Zugang.Wlan(port);
-Console.WriteLine($"\n  KRAWALLKISTE läuft, {fragen.Gesamt} Fragen geladen.\n");
+Console.WriteLine($"\n  PARTYGAMES läuft, {fragen.Gesamt} Fragen geladen.\n");
 Console.WriteLine($"  An diesem PC:    http://localhost:{port}");
 if (Zugang.Adresse != null) Console.WriteLine($"  Im selben WLAN:  {Zugang.Adresse}");
 

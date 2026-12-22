@@ -81,7 +81,7 @@ const Kiste = (() => {
     const m = $('#meldung');
     m.textContent = text; m.classList.add('da');
     clearTimeout(meldTimer);
-    meldTimer = setTimeout(() => m.classList.remove('da'), 3500);
+    meldTimer = setTimeout(() => m.classList.remove('da'), Math.max(3500, text.length * 65));
   }
 
   // Baut einen Schirm nur neu auf, wenn sich sein Name ändert. So bleibt beim Tippen alles stehen.

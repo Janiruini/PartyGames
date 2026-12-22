@@ -38,7 +38,6 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
     private readonly HashSet<string> _dabei = [];
     private readonly HashSet<string> _tippt = [];
     private readonly HashSet<string> _fertig = [];
-    private readonly HashSet<string> _gewusst = [];
     private readonly Dictionary<string, string> _texte = [];
     private readonly Dictionary<string, int> _gewinn = [];
     private List<Antwort> _antworten = [];
@@ -78,7 +77,7 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
     {
         raum.GespielteFragen.Add(Aktuell.Text);
         _phase = Phase.Schreiben;
-        _dabei.Clear(); _tippt.Clear(); _fertig.Clear(); _gewusst.Clear(); _texte.Clear(); _gewinn.Clear();
+        _dabei.Clear(); _tippt.Clear(); _fertig.Clear(); _texte.Clear(); _gewinn.Clear();
         _antworten = [];
         foreach (var s in raum.Spieler.Where(s => !s.Gegangen)) _dabei.Add(s.Id);
         UhrStellen(_sekunden);
@@ -97,6 +96,12 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
             case (Phase.Schreiben, "antwort") when _dabei.Contains(von.Id):
                 var text = Raum.Saeubern(d.TryGetProperty("text", out var t) ? t.GetString() : "", MaxLaenge).TrimEnd('.', ' ');
                 if (Vergleichbar(text).Length == 0) { Raum.Fehler(von, "Da fehlt noch eine Antwort."); return false; }
+                if (SchonVergeben(von.Id, text))
+                {
+                    // Für beide Fälle derselbe Text: er soll nicht verraten, ob es die echte Antwort war.
+                    Raum.Fehler(von, "Die Antwort gibt es schon. Formulier sie um, zum Beispiel mit der, die oder das davor.");
+                    return false;
+                }
                 // Einheitlich großschreiben, sonst verrät sich die echte Antwort durch ihre Schreibweise.
                 _texte[von.Id] = char.ToUpper(text[0], CultureInfo.InvariantCulture) + text[1..];
                 _fertig.Add(von.Id);
@@ -147,25 +152,17 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
 
     private void AbstimmungStarten(Raum raum)
     {
-        var echt = new Antwort { Text = Aktuell.Antwort, Echt = true };
-        var gruppen = new Dictionary<string, Antwort>();
-        foreach (var (id, text) in _texte)
-        {
-            if (IstRichtig(text)) { _gewusst.Add(id); echt.Von.Add(id); echt.Stimmen.Add(id); continue; }
-            var schluessel = Vergleichbar(text);
-            if (!gruppen.TryGetValue(schluessel, out var g)) gruppen[schluessel] = g = new Antwort { Text = text };
-            g.Von.Add(id);
-        }
-        var alle = gruppen.Values.Append(echt).ToArray();
+        var alle = _texte.Select(x => new Antwort { Text = x.Value, Von = [x.Key] })
+            .Append(new Antwort { Text = Aktuell.Antwort, Echt = true }).ToArray();
         Random.Shared.Shuffle(alle);
         _antworten = [.. alle];
 
         _phase = Phase.Waehlen;
         _fertig.Clear();
         _tippt.Clear();
-        // Wer es wusste, hat schon gewählt. Wer nur noch eine Antwort zur Auswahl hätte, setzt aus.
+        // Wer nur noch eine Antwort zur Auswahl hätte, setzt aus.
         foreach (var id in _dabei)
-            if (_gewusst.Contains(id) || _antworten.Count(x => !x.Von.Contains(id)) < 2) _fertig.Add(id);
+            if (_antworten.Count(x => !x.Von.Contains(id)) < 2) _fertig.Add(id);
         UhrStellen(Math.Max(30, _sekunden / 2));
         WeiterWennAlleFertig(raum);
     }
@@ -188,14 +185,24 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
         _gewinn[id] = _gewinn.GetValueOrDefault(id) + punkte;
     }
 
-    private bool IstRichtig(string text)
+    /// <summary>Steht dieselbe Antwort schon bei jemand anderem oder ist es die echte? Ein Artikel davor macht sie zu einer neuen.</summary>
+    private bool SchonVergeben(string id, string text)
     {
-        var x = Vergleichbar(text);
-        return Aktuell.Auch.Prepend(Aktuell.Antwort).Select(Vergleichbar).Any(y => y.Length > 0 && (x == y || FastGleich(x, y)));
+        var x = string.Concat(Woerter(text));
+        return _texte.Where(t => t.Key != id).Select(t => t.Value).Append(Aktuell.Antwort).Concat(Aktuell.Auch)
+            .Any(y => string.Concat(Woerter(y)) == x);
     }
 
     /// <summary>Kleinschreibung, Umlaute, Satzzeichen und Artikel sollen keinen Unterschied machen.</summary>
     internal static string Vergleichbar(string text)
+    {
+        var woerter = Woerter(text);
+        string[] artikel = ["der", "die", "das", "dem", "den", "ein", "eine", "einen", "einem", "einer"];
+        var ohne = woerter.Where(w => !artikel.Contains(w)).ToArray();
+        return string.Concat(ohne.Length > 0 ? ohne : woerter);
+    }
+
+    private static string[] Woerter(string text)
     {
         var klein = text.ToLowerInvariant().Replace("ä", "ae").Replace("ö", "oe").Replace("ü", "ue").Replace("ß", "ss");
         var sb = new StringBuilder();
@@ -204,10 +211,7 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
             if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark) continue;
             sb.Append(char.IsLetterOrDigit(c) || char.IsSurrogate(c) || c == '%' ? c : ' ');
         }
-        var woerter = sb.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        string[] artikel = ["der", "die", "das", "dem", "den", "ein", "eine", "einen", "einem", "einer"];
-        var ohne = woerter.Where(w => !artikel.Contains(w)).ToArray();
-        return string.Concat(ohne.Length > 0 ? ohne : woerter);
+        return sb.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries);
     }
 
     /// <summary>Ein Tippfehler ist erlaubt, aber nur bei längeren Wörtern und nie bei Zahlen.</summary>
@@ -248,7 +252,6 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
                 break;
             case Phase.Waehlen:
                 basis["dabeiIds"] = _dabei;
-                basis["gewusst"] = _gewusst.Contains(fuer.Id);
                 basis["antworten"] = _antworten.Select((a, nr) => new { nr, a.Text, meine = a.Von.Contains(fuer.Id) });
                 basis["meineStimme"] = _antworten.FindIndex(a => a.Stimmen.Contains(fuer.Id));
                 break;

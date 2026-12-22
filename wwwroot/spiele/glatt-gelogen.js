@@ -95,7 +95,6 @@
     const s = sp(), schreibphase = s.phase === 'schreiben';
     const hinweis = !s.dabei ? '<h1>Gleich bist du dabei.</h1><p>Zur nächsten Frage steigst du mit ein.</p>'
       : schreibphase ? '<h1>Wer tippt noch?</h1>'
-      : s.gewusst ? '<h1>Du hast es gewusst!</h1><p>Lass dir nichts anmerken. Die Punkte sind dir sicher.</p>'
       : s.meineStimme < 0 ? '<h1>Kurze Pause.</h1><p>Hier gibt es für dich nichts zu wählen.</p>'
       : '<h1>Wer grübelt noch?</h1>';
     const karte = !s.dabei ? '' : schreibphase
@@ -154,7 +153,7 @@
     return {
       name: 'aufloesung-' + nr, grund: 'aufloesung',
       html: rahmen(frage(), `<div class="enthuellung">${s.antworten.map((a, i) => `<article class="${a.echt ? 'echt' : 'luege'}" style="--spaeter:${(i * takt + (a.echt ? .5 : 0)).toFixed(2)}s">
-          <div><p class="wort">${esc(a.text)}</p><p class="von">${a.echt ? (a.von.length ? `Stimmt! ${namen(a.von)} ${a.von.length > 1 ? 'haben' : 'hat'} es gewusst.` : 'Das ist die echte Antwort.') : `Gelogen von ${namen(a.von)}`}</p></div>
+          <div><p class="wort">${esc(a.text)}</p><p class="von">${a.echt ? 'Das ist die echte Antwort.' : `Gelogen von ${namen(a.von)}`}</p></div>
           <div class="waehler">${a.stimmen.map(id => `<span title="${esc(spieler(id).name)}">${Figuren.bild(spieler(id).figur)}<small>${esc(spieler(id).name)}</small></span>`).join('') || `<em>${a.echt ? 'Keiner lag richtig' : 'Keiner fiel drauf rein'}</em>`}</div>
         </article>`).join('')}</div>
         <div class="danach" style="--spaeter:${(n * takt + .9).toFixed(2)}s"><ol class="tabelle" id="punkte"></ol><div class="fuss klebt" id="weiter"></div></div>`, 'breiter'),

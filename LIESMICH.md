@@ -18,7 +18,7 @@ Benötigt wird das .NET 11 SDK.
 
     {"q": "Frage?", "a": "Kurze Antwort", "alt": ["andere Schreibweise"]}
 
-`alt` sind Schreibweisen, die auch als richtig gewusst zählen. Eine neue Kategorie braucht zusätzlich einen
+`alt` sind andere Schreibweisen der echten Antwort. Wer sie oder die echte Antwort eintippt, muss umformulieren. Eine neue Kategorie braucht zusätzlich einen
 Namen in `data/kategorien.json`. `werkzeug/fragen_pruefen.py` sucht Formatfehler und Dubletten.
 
 Wörter für Imposter stehen in `data/woerter`, Schätzfragen für Circa-Imposter in `data/schaetzen`.

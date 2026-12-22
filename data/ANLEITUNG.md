@@ -8,6 +8,8 @@ die er für echt hält. Wer andere täuscht, bekommt Punkte. Zielgruppe: Freunde
 - Die meisten kennen die Antwort NICHT, können sich aber sofort etwas Glaubwürdiges ausdenken.
 - Die echte Antwort ist überraschend, absurd oder witzig, klingt also selbst wie erfunden.
 - Kein Schulwissen, das jeder weiß (nicht: "Hauptstadt von Frankreich?").
+- Großer Antwortrahmen: 20 Leute müssen 20 verschiedene glaubwürdige Antworten finden. Also keine Fragen nach
+  Farbe, Himmelsrichtung, Monat, Kontinent, Organ, Metall und Ähnlichem.
 - Genau eine richtige Antwort. Die Frage lenkt klar auf die Art der Antwort (Tier, Gegenstand, Zahl, Ort ...).
 - Die Antwort darf nicht in der Frage stecken. Keine Ja/Nein-Fragen. Höchstens 15 % Zahlenfragen.
 - Frage: ein Satz, höchstens etwa 140 Zeichen. Abwechslungsreiche Satzanfänge und Themen.

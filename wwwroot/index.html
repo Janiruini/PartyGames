@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krawallkiste</title>
+<meta name="description" content="Partyspiele für dich und deine Leute. Code eingeben, mitspielen.">
+<meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<script>
+  // Vor dem ersten Zeichnen: Handy hell, PC dunkel, eigene Wahl geht vor.
+  (function () {
+    var wahl = null;
+    try { wahl = localStorage.getItem('kk-licht'); } catch (e) {}
+    var pc = matchMedia('(min-width: 900px) and (hover: hover)').matches;
+    document.documentElement.dataset.licht = wahl || (pc ? 'dunkel' : 'hell');
+  })();
+</script>
+</head>
+<body>
+<div id="buehne"></div>
+<div id="meldung" role="status" aria-live="polite"></div>
+<div id="funkloch" hidden>Verbindung weg. Ich versuch's gleich wieder.</div>
+<script src="figuren.js"></script>
+<script src="kiste.js"></script>
+<script src="spiele/glatt-gelogen.js"></script>
+<script>Kiste.los();</script>
+</body>
+</html>

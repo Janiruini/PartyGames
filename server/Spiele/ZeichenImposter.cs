@@ -20,7 +20,7 @@ public class ZeichenImposter : WortImposter
         Runden = 4;
         // Promis und Vereine lassen sich schlecht malen, deshalb fangen nur die zeichenbaren Kategorien an.
         Auswahl.IntersectWith(["tiere", "essen", "haushalt", "kleidung", "natur", "sportarten", "berufe", "fabelwesen",
-            "orte", "technik"]);
+            "orte", "technik", "bauwerke", "freizeit", "instrumente", "symbole"]);
     }
 
     public override void Einstellen(JsonElement d)

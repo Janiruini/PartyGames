@@ -16,6 +16,7 @@ public abstract class ImposterBasis : IPartySpiel
     public abstract string Id { get; }
     public int MinSpieler => 3;
     public bool Laeuft => Jetzt != Phase.Lobby;
+    public bool Vorbei => Jetzt == Phase.Ende;
 
     // Einstellungen
     protected int Runden = 5;

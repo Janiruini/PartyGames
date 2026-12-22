@@ -13,6 +13,8 @@ public interface IPartySpiel
     string Id { get; }
     int MinSpieler { get; }
     bool Laeuft { get; }
+    /// <summary>Alle Runden sind gespielt, die Siegerehrung ist zu sehen. Laeuft ist dabei noch true.</summary>
+    bool Vorbei { get; }
 
     /// <summary>Einstellungen aus der Lobby übernehmen (nur vom Host).</summary>
     void Einstellen(JsonElement daten);

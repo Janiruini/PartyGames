@@ -54,21 +54,28 @@ const Kiste = (() => {
   function empfangen(p) {
     if (p.t === 'drin') {
       ausstehend = null;
-      merk.schreib('raum', { code: p.code, geheimnis: p.geheimnis, name: p.name });
+      const platz = { code: p.code, geheimnis: p.geheimnis, name: p.name };
+      merk.schreib('raum', platz);
+      // Bleibt auch nach "Raus" stehen, damit man mit einem Tipp zurückkommt.
+      merk.schreib('letzter', { ...platz, zeit: Date.now() });
       merk.schreib('name', p.name);
       $('#funkloch').hidden = true;
       history.replaceState(null, '', '/?code=' + p.code);
     } else if (p.t === 'stand') {
+      const vorher = stand;
       stand = p;
+      if (vorher?.laeuft && vorher.spiel.phase !== 'ende' && !p.laeuft && !binHost()) melden(`${spieler(p.host).name} hat alle zurück in die Lobby geholt.`);
       const rest = p.spiel?.restMs;
       uhrEnde = rest == null ? null : performance.now() + rest;
       zeichnen();
     } else if (p.t === 'live') {
       if (stand?.laeuft) spiele[stand.spielId]?.live?.(p);
     } else if (p.t === 'fehler') {
+      const wollte = ausstehend;
       ausstehend = null;
       if (p.raumWeg) {
-        const war = merk.lies('raum');
+        const war = merk.lies('raum'), letzter = merk.lies('letzter')?.code;
+        if (letzter && letzter === (war || wollte)?.code) { merk.schreib('letzter', null); if (!war && !stand) startseite(); }
         merk.schreib('raum', null);
         $('#funkloch').hidden = true;
         if (stand || war) { stand = null; history.replaceState(null, '', '/'); startseite(); melden(war ? 'Der Raum ist nicht mehr offen.' : p.text); return; }
@@ -107,7 +114,7 @@ const Kiste = (() => {
   function kopf(mitte = '') {
     return `<header class="kopf"><span class="marke">${stand ? 'PartyGames' : ''}</span>${mitte}<span class="kopf-knoepfe">
       <button class="leise" data-tu="licht" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button>
-      ${stand ? '<button class="leise" data-tu="gehen">Raus</button>' : ''}</span></header>`;
+      ${!stand ? '' : stand.laeuft ? '<button class="leise" data-tu="menue">Menü</button>' : '<button class="leise" data-tu="gehen">Raus</button>'}</span></header>`;
   }
 
   const ich = () => stand?.spieler.find(s => s.id === stand.ich);
@@ -116,14 +123,17 @@ const Kiste = (() => {
 
   function startseite() {
     const code = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    const l = letzter(), zurueckIn = l && (!code || code === l.code) ? l.code : '';
+    menueZu();
     zeige({
-      name: 'start', grund: 'start',
+      name: 'start-' + zurueckIn, grund: 'start',
       html: `${kopf()}<main class="teilung">
         <section class="oben start-oben">
           <h1 class="logo"><span>Party</span><span>Games</span></h1>
           <div class="bande" aria-hidden="true">${[0, 81, 34, 67, 52].map(n => Figuren.bild(n)).join('')}</div>
         </section>
         <section class="unten">
+          ${zurueckIn ? `<button class="knopf breit" data-tu="wieder">Zurück in Raum ${esc(zurueckIn)}</button><p class="oder">Oder woanders mitspielen:</p>` : ''}
           <form id="reinform" autocomplete="off">
             <label for="name">Wie heißt du?</label>
             <input id="name" maxlength="14" value="${esc(merk.lies('name') || '')}" autocapitalize="words" enterkeyhint="next">
@@ -141,6 +151,14 @@ const Kiste = (() => {
       },
     });
   }
+  function letzter() {
+    const l = merk.lies('letzter');
+    return l && Date.now() - l.zeit < 12 * 3600e3 ? l : null;
+  }
+  aktionen.wieder = () => {
+    const l = letzter();
+    if (l) verbinden(ausstehend = { t: 'rein', code: l.code, geheimnis: l.geheimnis, name: l.name });
+  };
   function name() {
     const n = $('#name').value.trim();
     if (!n) { melden('Du brauchst noch einen Namen.'); $('#name').focus(); }
@@ -151,7 +169,8 @@ const Kiste = (() => {
     const code = $('#code').value;
     if (code.length !== 4) { melden('Der Code hat 4 Zeichen.'); $('#code').focus(); return; }
     merk.schreib('raum', null);
-    verbinden(ausstehend = { t: 'rein', code, name: n });
+    const l = letzter();
+    verbinden(ausstehend = { t: 'rein', code, name: n, ...(l?.code === code && l.name === n && { geheimnis: l.geheimnis }) });
   }
   aktionen.neu = () => { const n = name(); if (n) { merk.schreib('raum', null); verbinden(ausstehend = { t: 'neu', name: n }); } };
   aktionen.licht = () => {
@@ -169,6 +188,42 @@ const Kiste = (() => {
     history.replaceState(null, '', '/');
     startseite();
   };
+
+  // ---------- Menü während des Spiels ----------
+  const menue = $('#menue');
+  let menueStand = '';
+  const menueZu = () => { if (menue.open) menue.close(); };
+  function menueMalen() {
+    const host = binHost(), neu = `${host}-${stand.spielId}-${stand.host}`;
+    if (menueStand === neu && menue.innerHTML) return;
+    menueStand = neu;
+    menue.innerHTML = `<div class="menue">
+      <div class="zeile"><h2>Partycode ${esc(stand.code)}</h2><button class="textknopf" data-tu="teilen">Link schicken</button></div>
+      ${host ? `<h3>Anderes Spiel?</h3><p class="klein">Alle kommen mit. Die Punkte bis hier zählen für die Session.</p>
+        <div class="modi">${reihenfolge.map((id, i) => `<button class="f${i % 6}" data-tu="zurlobby" data-id="${id}" aria-pressed="${id === stand.spielId}"><b>${esc(spiele[id].name)}</b></button>`).join('')}</div>
+        <button class="knopf zweit breit" data-tu="zurlobby">Alle zurück in die Lobby</button>`
+        : `<p class="klein">${esc(spieler(stand.host).name)} kann für alle das Spiel wechseln.</p>`}
+      <button class="knopf breit" data-tu="menuezu">Schließen</button>
+      <button class="textknopf" data-tu="gehen">Nur ich gehe raus</button></div>`;
+  }
+  aktionen.menue = () => { menueStand = ''; menueMalen(); menue.showModal(); };
+  aktionen.menuezu = menueZu;
+  menue.addEventListener('click', e => { if (e.target === menue) menueZu(); });
+
+  // ---------- Session ----------
+  function sessionTabelle() {
+    const t = stand.session.tabelle, meiner = ich()?.name;
+    return `<ol class="tabelle">${t.map(k => `<li class="${k.name === meiner ? 'ich' : ''} ${k.da ? '' : 'weg'}"><i>${t.findIndex(x => x.punkte === k.punkte) + 1}.</i>${Figuren.bild(k.figur)}<span>${esc(k.name)}${k.siege ? ` <small>${k.siege} ${k.siege === 1 ? 'Sieg' : 'Siege'}</small>` : ''}</span>${k.zuletzt ? `<em>+${k.zuletzt}</em>` : ''}<b>${k.punkte}</b></li>`).join('')}</ol>`;
+  }
+  const spieleZahl = n => `${n} ${n === 1 ? 'Spiel' : 'Spiele'}`;
+  function sessionLobby(host) {
+    const s = stand.session;
+    if (!s.spiele) return '<p class="klein">Ab dem ersten Spiel steht hier der Gesamtstand über alle Spiele.</p>';
+    return `<div class="zeile"><h2>Session <small>${spieleZahl(s.spiele)}</small></h2>${host ? '<button class="textknopf" data-tu="neuesession">Auf null setzen</button>' : ''}</div>
+      ${sessionTabelle()}
+      <ul class="verlauf">${s.verlauf.slice(-5).reverse().map(v => `<li><b>${esc(spiele[v.spielId]?.name)}</b> ${v.abgebrochen ? 'abgebrochen' : `${v.sieger.map(esc).join(' & ')} mit ${v.punkte}`}</li>`).join('')}</ul>`;
+  }
+  aktionen.neuesession = () => { if (confirm('Alle Punkte und Siege der Session löschen?')) sende('neuesession'); };
 
   // ---------- Lobby ----------
   const reihenfolge = ['glatt-gelogen', 'wort-imposter', 'zeichen-imposter', 'circa-imposter', 'wer-hats-geschrieben', 'gleicher-gedanke'];
@@ -191,6 +246,7 @@ const Kiste = (() => {
           <p class="klein">Tipp auf deine Figur für ein anderes Gesicht.</p>
         </section>
         <section class="unten">
+          <div class="session" id="session"></div>
           ${host ? `<h2 class="spielfrage">Was spielt ihr?</h2><div class="modi">${reihenfolge.map((id, i) => `<button class="f${i % 6}" data-tu="spielwahl" data-id="${id}" aria-pressed="${id === stand.spielId}"><b>${esc(spiele[id].name)}</b><span>${esc(spiele[id].satz)}</span></button>`).join('')}</div>` : ''}
           <div class="anleitung f${reihenfolge.indexOf(stand.spielId) % 6}"><h2>${host ? "So geht's" : esc(spiel.name)}</h2><ol>${spiel.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p><b>Punkte:</b> ${esc(spiel.punkte)}</p></div>
           <div id="optionen">${spiel.lobby(host)}</div>
@@ -201,6 +257,7 @@ const Kiste = (() => {
         $('#leute', el).innerHTML = stand.spieler.map(s => `<li class="${s.online ? '' : 'weg'}">
           ${s.id === stand.ich ? `<button data-tu="figur" aria-label="Andere Figur">${Figuren.bild(s.figur)}</button>` : Figuren.bild(s.figur)}
           <span>${esc(s.name)}</span>${s.id === stand.host ? '<small>Host</small>' : ''}</li>`).join('');
+        $('#session', el).innerHTML = sessionLobby(host);
         spiel.lobbyNeu(el, host);
         const da = stand.spieler.filter(s => s.online).length;
         $('#lobbyfuss', el).innerHTML = host
@@ -212,10 +269,12 @@ const Kiste = (() => {
   const zahlwort = n => ['', '', 'zweit', 'dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht', 'neunt', 'zehnt', 'elft', 'zwölft'][n] || n;
   aktionen.figur = () => sende('figur');
   aktionen.start = () => sende('start');
-  aktionen.zurlobby = () => sende('lobby');
+  aktionen.zurlobby = el => { menueZu(); sende('lobby', el.dataset.id ? { id: el.dataset.id } : {}); };
+  aktionen.nochmal = () => sende('nochmal');
   aktionen.spielwahl = el => sende('spiel', { id: el.dataset.id });
   aktionen.teilen = async () => {
     const url = link();
+    menueZu(); // sonst liegt das Menü über der Meldung
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'PartyGames', text: `Komm in die Runde, Code ${stand.code}`, url }); return; }
       await navigator.clipboard.writeText(url);
@@ -240,7 +299,8 @@ const Kiste = (() => {
           <div class="siegerbild">${sieger.slice(0, 4).map(s => Figuren.bild(s.figur)).join('')}</div>
           <h1>${sieger.map(s => esc(s.name)).join(' & ')} ${sieger.length > 1 ? 'gewinnen' : 'gewinnt'}!</h1></section>
         <section class="unten"><ol class="tabelle">${reihe.map(s => `<li class="${s.id === stand.ich ? 'ich' : ''}"><i>${platz(s)}.</i>${Figuren.bild(s.figur)}<span>${esc(s.name)}</span><b>${s.punkte}</b></li>`).join('')}</ol>
-        <div class="fuss">${binHost() ? '<button class="knopf breit" data-tu="zurlobby">Noch eine Runde</button>' : `<p class="wartet">${esc(spieler(stand.host).name)} macht die nächste Runde auf.</p>`}</div></section></main>`,
+        <div class="fuss">${binHost() ? '<div class="reihe"><button class="knopf" data-tu="nochmal">Nochmal</button><button class="knopf zweit" data-tu="menue">Anderes Spiel</button></div>' : `<p class="wartet">${esc(spieler(stand.host).name)} macht die nächste Runde auf.</p>`}</div>
+        ${stand.session.spiele > 1 ? `<div class="session"><h2>Session <small>${spieleZahl(stand.session.spiele)}</small></h2>${sessionTabelle()}</div>` : ''}</section></main>`,
     });
   }
 
@@ -260,7 +320,8 @@ const Kiste = (() => {
 
   function zeichnen() {
     if (!stand) return startseite();
-    if (!stand.laeuft) return lobby();
+    if (!stand.laeuft) { menueZu(); return lobby(); }
+    if (menue.open) menueMalen();
     if (stand.spiel.phase === 'ende') return siegerehrung();
     zeige(spiele[stand.spielId].schirm());
   }

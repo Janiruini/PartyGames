@@ -144,6 +144,19 @@ input::placeholder { color: var(--leise); opacity: .75; font-weight: 500; }
 .katzen [aria-pressed=true] { background: var(--f); color: #23203a; }
 .f0 { --f: #ffc93c; } .f1 { --f: #8fcdfb; } .f2 { --f: #ff9ec2; } .f3 { --f: #7edba6; } .f4 { --f: #ff9a5c; } .f5 { --f: #d3c49a; }
 
+/* Session */
+.session { display: grid; gap: 8px; }
+.session h2 { font-size: 1.35rem; line-height: 1.1; }
+.session small { font-size: .85rem; font-weight: 500; color: var(--leise); letter-spacing: 0; }
+.verlauf { font-size: .92rem; color: var(--leise); padding: 0 10px; }
+
+/* Menü während des Spiels */
+#menue { margin: auto; padding: 0; border: 0; border-radius: 26px; width: min(440px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; background: var(--blatt); color: var(--tinte); }
+#menue::backdrop { background: rgb(0 0 0 / .55); }
+.menue { display: grid; gap: 12px; padding: 22px 20px 14px; }
+.menue h2 { font-size: 1.35rem; }
+.menue h3 { font-size: 1.15rem; margin-bottom: -10px; }
+
 /* Frage */
 .kategorie { font-weight: 700; margin-bottom: 8px; padding-right: 70px; }
 .frage { font-size: clamp(1.75rem, 8.200vw, 3.4rem); line-height: 1.08; overflow-wrap: break-word; hyphens: auto; }

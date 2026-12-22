@@ -12,6 +12,15 @@ Für die Online-Variante muss einmalig cloudflared installiert sein: `winget ins
 
 Benötigt wird das .NET 11 SDK.
 
+## Rein, raus und wechseln
+
+- **Verbindung weg oder Tab zu:** Das Gerät verbindet sich von selbst wieder, Platz und Punkte bleiben.
+- **Selbst rausgegangen:** Auf der Startseite steht "Zurück in Raum ...". Mit Code und demselben Namen geht es auch von einem anderen Gerät.
+- **Später dazukommen:** Geht jederzeit mit dem Code. Der steht während des Spiels unter "Menü".
+- **Spiel wechseln:** Der Host tippt auf "Menü" und wählt ein anderes Spiel, alle kommen mit. Einstellungen bleiben pro Spiel erhalten.
+- **Session:** Die Lobby zählt Punkte und Siege über alle Spiele zusammen, bis der Host sie auf null setzt.
+  Abgebrochene Spiele bringen die Punkte bis dahin, aber keinen Sieg.
+
 ## Fragen ergänzen
 
 `data/fragen/<kategorie>.json` öffnen und eine Zeile hinzufügen, dann neu starten:
@@ -33,7 +42,7 @@ Was gute Einträge ausmacht, steht in den beiden `data/ANLEITUNG-*.md`.
 3. `wwwroot/spiele/mein-spiel.js` mit `Kiste.spiele['mein-spiel'] = { name, satz, schritte, punkte, lobby, lobbyNeu, schirm }`
    anlegen, in `kiste.js` bei `reihenfolge` eintragen und in `index.html` einbinden.
 
-Lobby, Partycode, Figuren, Wiederverbinden, Uhr und Siegerehrung sind schon da. `satz`, `schritte` und `punkte` sind die Kurzanleitung im Auswahlmenü.
+Lobby, Partycode, Figuren, Wiederverbinden, Uhr, Siegerehrung und Session-Wertung sind schon da. `satz`, `schritte` und `punkte` sind die Kurzanleitung im Auswahlmenü.
 
 ## Dauerhaft online stellen
 

@@ -28,6 +28,10 @@ public class Raum(string code, Fragenkiste fragen)
     public List<Spieler> Spieler { get; } = [];
     public string HostId { get; private set; } = "";
     public IPartySpiel Spiel { get; private set; } = SpieleRegal.Alle["glatt-gelogen"](fragen);
+    /// <summary>Schon benutzte Spiele, damit beim Hin- und Herwechseln die Einstellungen bleiben.</summary>
+    private readonly Dictionary<string, IPartySpiel> _spiele = [];
+    private readonly Session _session = new();
+    private bool _gebucht = true;
     public HashSet<string> GespielteFragen { get; } = [];
     public DateTime LetztesLeben { get; private set; } = DateTime.UtcNow;
 
@@ -36,7 +40,7 @@ public class Raum(string code, Fragenkiste fragen)
     public (Spieler? spieler, string? fehler) Betreten(string name, string? geheimnis)
     {
         var bekannt = geheimnis == null ? null : Spieler.FirstOrDefault(s => s.Geheimnis == geheimnis);
-        if (bekannt != null) { bekannt.Gegangen = false; return (bekannt, null); }
+        if (bekannt != null) { Zurueck(bekannt); return (bekannt, null); }
 
         name = Saeubern(name, 14);
         if (name.Length == 0) return (null, "Du brauchst noch einen Namen.");
@@ -44,7 +48,7 @@ public class Raum(string code, Fragenkiste fragen)
         if (gleich != null)
         {
             if (gleich.Online) return (null, $"{name} gibt es hier schon. Nimm einen anderen Namen.");
-            gleich.Gegangen = false;
+            Zurueck(gleich);
             return (gleich, null);
         }
 
@@ -53,12 +57,19 @@ public class Raum(string code, Fragenkiste fragen)
             Id = Guid.NewGuid().ToString("N")[..8],
             Geheimnis = Guid.NewGuid().ToString("N"),
             Name = name,
-            Figur = FreieFigur(),
+            Figur = _session.FigurVon(name) is { } f && Spieler.All(s => s.Figur != f) ? f : FreieFigur(),
         };
         Spieler.Add(neu);
         if (HostId == "") HostId = neu.Id;
         if (Spiel.Laeuft) Spiel.SpielerDazu(neu);
         return (neu, null);
+    }
+
+    private void Zurueck(Spieler s)
+    {
+        // Wer "Raus" getippt hatte, fehlt in der aktuellen Runde und steigt wie ein Neuer wieder ein.
+        if (s.Gegangen && Spiel.Laeuft) Spiel.SpielerDazu(s);
+        s.Gegangen = false;
     }
 
     private int FreieFigur()
@@ -110,27 +121,75 @@ public class Raum(string code, Fragenkiste fragen)
                 HostPruefen();
                 break;
             case "spiel" when host && !Spiel.Laeuft:
-                if (daten.TryGetProperty("id", out var id) && SpieleRegal.Alle.TryGetValue(id.GetString() ?? "", out var bauen))
-                    Spiel = bauen(fragen);
+                Waehlen(daten);
                 break;
             case "einstellen" when host && !Spiel.Laeuft:
                 Spiel.Einstellen(daten);
                 break;
             case "start" when host && !Spiel.Laeuft:
-                if (Spieler.Count(s => s.Da) < Spiel.MinSpieler) { Fehler(von, $"Ihr braucht mindestens {Spiel.MinSpieler} Leute."); return; }
-                foreach (var s in Spieler) s.Punkte = 0;
-                if (Spiel.Start(this) is { } fehler) { Fehler(von, fehler); return; }
+                if (!Starten(von)) return;
                 break;
+            case "nochmal" when host && Spiel.Vorbei:
+                if (!GenugLeute(von)) return;
+                ZurLobby();
+                Starten(von);
+                break;
+            // Geht jederzeit, auch mitten in der Runde. Alle kommen mit.
             case "lobby" when host && Spiel.Laeuft:
-                Spiel.Beenden();
-                Spieler.RemoveAll(s => s.Gegangen);
-                foreach (var s in Spieler) s.Punkte = 0;
+                ZurLobby();
+                Waehlen(daten);
+                break;
+            case "neuesession" when host && !Spiel.Laeuft:
+                _session.Leeren();
                 break;
             default:
                 if (!Spiel.Laeuft || !Spiel.Nachricht(this, von, typ, daten)) return;
                 break;
         }
+        BuchenWennVorbei();
         AnAlle();
+    }
+
+    private void Waehlen(JsonElement daten)
+    {
+        if (!daten.TryGetProperty("id", out var x) || x.ValueKind != JsonValueKind.String) return;
+        var id = x.GetString()!;
+        if (id == Spiel.Id || !SpieleRegal.Alle.TryGetValue(id, out var bauen)) return;
+        _spiele[Spiel.Id] = Spiel;
+        Spiel = _spiele.TryGetValue(id, out var altes) ? altes : bauen(fragen);
+    }
+
+    private bool GenugLeute(Spieler von)
+    {
+        if (Spieler.Count(s => s.Da) >= Spiel.MinSpieler) return true;
+        Fehler(von, $"Ihr braucht mindestens {Spiel.MinSpieler} Leute.");
+        return false;
+    }
+
+    private bool Starten(Spieler von)
+    {
+        if (!GenugLeute(von)) return false;
+        foreach (var s in Spieler) s.Punkte = 0;
+        if (Spiel.Start(this) is { } fehler) { Fehler(von, fehler); return false; }
+        _gebucht = false;
+        return true;
+    }
+
+    private void ZurLobby()
+    {
+        BuchenWennVorbei();
+        if (!_gebucht) _session.Buchen(Spiel.Id, Spieler, abgebrochen: true);
+        _gebucht = true;
+        Spiel.Beenden();
+        Spieler.RemoveAll(s => s.Gegangen);
+        foreach (var s in Spieler) s.Punkte = 0;
+    }
+
+    private void BuchenWennVorbei()
+    {
+        if (_gebucht || !Spiel.Vorbei) return;
+        _session.Buchen(Spiel.Id, Spieler, abgebrochen: false);
+        _gebucht = true;
     }
 
     public void Tick()
@@ -139,6 +198,7 @@ public class Raum(string code, Fragenkiste fragen)
         if (Spiel.Laeuft) geaendert |= Spiel.Tick(this);
         else geaendert |= Spieler.RemoveAll(s => !s.Online && DateTime.UtcNow - s.WegSeit > TimeSpan.FromMinutes(2)) > 0;
         if (Spieler.Any(s => s.Online)) LetztesLeben = DateTime.UtcNow;
+        BuchenWennVorbei();
         if (geaendert) AnAlle();
     }
 
@@ -165,6 +225,7 @@ public class Raum(string code, Fragenkiste fragen)
     {
         var liste = Spieler.Where(s => !s.Gegangen || Spiel.Laeuft)
             .Select(s => new { s.Id, s.Name, s.Figur, s.Punkte, online = s.Da && s.Online, weg = s.Gegangen }).ToArray();
+        var session = _session.Ansicht(Spieler);
         foreach (var s in Spieler.Where(s => s.Online && !s.Gegangen))
             s.Leitung!.Writer.TryWrite(JsonSerializer.Serialize(new
             {
@@ -174,6 +235,7 @@ public class Raum(string code, Fragenkiste fragen)
                 host = HostId,
                 teilen = Zugang.Adresse,
                 spieler = liste,
+                session,
                 laeuft = Spiel.Laeuft,
                 minSpieler = Spiel.MinSpieler,
                 spielId = Spiel.Id,

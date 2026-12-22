@@ -24,6 +24,7 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
     public string Id => "glatt-gelogen";
     public int MinSpieler => 2;
     public bool Laeuft => _phase != Phase.Lobby;
+    public bool Vorbei => _phase == Phase.Ende;
 
     // Einstellungen
     private int _runden = 8;

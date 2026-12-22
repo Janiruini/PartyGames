@@ -14,11 +14,11 @@ public class WortImposter : ImposterBasis
     protected override string GeheimName => "karte";
 
     // Einstellungen
-    private HashSet<string> _kategorien = [.. ImposterKiste.Kategorien.Select(k => k.Id)];
+    protected HashSet<string> Auswahl = [.. ImposterKiste.Kategorien.Select(k => k.Id)];
     private bool _hilfswort = true;
     private bool _kategorieZeigen;
     /// <summary>True: Hinweise werden eingetippt (jeder sitzt woanders). False: laut gesagt.</summary>
-    private bool _tippen;
+    protected bool Tippen;
     private int _durchgaenge = 2;
 
     // Laufende Runde
@@ -37,18 +37,18 @@ public class WortImposter : ImposterBasis
         base.Einstellen(d);
         _hilfswort = Schalter(d, "hilfswort") ?? _hilfswort;
         _kategorieZeigen = Schalter(d, "kategorieZeigen") ?? _kategorieZeigen;
-        _tippen = Schalter(d, "tippen") ?? _tippen;
+        Tippen = Schalter(d, "tippen") ?? Tippen;
         if (Zahl(d, "durchgaenge") is { } n) _durchgaenge = (int)Math.Clamp(n, 1, 4);
         if (d.TryGetProperty("kategorien", out var k) && k.ValueKind == JsonValueKind.Array)
-            _kategorien = [.. k.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!)
+            Auswahl = [.. k.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!)
                 .Where(id => ImposterKiste.Kategorien.Any(x => x.Id == id))];
     }
 
     protected override string? Vorbereiten(Raum raum)
     {
-        if (_kategorien.Count == 0) return "Wähl mindestens eine Kategorie aus.";
+        if (Auswahl.Count == 0) return "Wähl mindestens eine Kategorie aus.";
         _woerter = ImposterKiste.Ziehen(Runden,
-            ImposterKiste.Kategorien.Where(k => _kategorien.Contains(k.Id)).Select(k => k.Woerter),
+            ImposterKiste.Kategorien.Where(k => Auswahl.Contains(k.Id)).Select(k => k.Woerter),
             Schluessel, raum.GespielteFragen);
         RundenGesamt = _woerter.Count;
         return _woerter.Count == 0 ? "Zu diesen Kategorien gibt es keine Wörter." : null;
@@ -78,7 +78,8 @@ public class WortImposter : ImposterBasis
         AbwesendeUeberspringen(raum);
     }
 
-    private int ZugZeit => _tippen ? 60 : 0;
+    protected virtual int ZugZeit => Tippen ? 60 : 0;
+    protected string WerDran => Dabei[_dran];
 
     protected override IEnumerable<string> Erwartet => Jetzt switch
     {
@@ -97,7 +98,7 @@ public class WortImposter : ImposterBasis
     private void ZugBeenden()
     {
         var id = Dabei[_dran];
-        if (_tippen && !_hinweise.Any(h => h.Id == id && h.Durchgang == _durchgang)) _hinweise.Add(new(id, null, _durchgang));
+        if (Tippen && !_hinweise.Any(h => h.Id == id && h.Durchgang == _durchgang)) _hinweise.Add(new(id, null, _durchgang));
         if (++_dran == Dabei.Count) { _dran = 0; _durchgang++; }
         if (_durchgang > _durchgaenge) { _durchgang = _durchgaenge; DiskussionStarten(); }
         else PhaseSetzen(Phase.Hinweise, ZugZeit);
@@ -117,11 +118,11 @@ public class WortImposter : ImposterBasis
                 WeiterWennAlleFertig(raum);
                 return true;
 
-            case (Phase.Hinweise, "gesagt") when !_tippen && Dabei[_dran] == von.Id:
+            case (Phase.Hinweise, "gesagt") when !Tippen && Dabei[_dran] == von.Id:
                 HinweiseWeiter(raum);
                 return true;
 
-            case (Phase.Hinweise, "hinweis") when _tippen && Dabei[_dran] == von.Id:
+            case (Phase.Hinweise, "hinweis") when Tippen && Dabei[_dran] == von.Id:
                 var text = Raum.Saeubern(Text(d, "text"), MaxHinweis);
                 var x = GlattGelogen.Vergleichbar(text);
                 if (x.Length == 0) { Raum.Fehler(von, "Da fehlt noch dein Hinweis."); return false; }
@@ -175,10 +176,10 @@ public class WortImposter : ImposterBasis
 
     protected override Dictionary<string, object?> EinstellungenAnsicht() => new()
     {
-        ["kategorien"] = _kategorien,
+        ["kategorien"] = Auswahl,
         ["hilfswort"] = _hilfswort,
         ["kategorieZeigen"] = _kategorieZeigen,
-        ["tippen"] = _tippen,
+        ["tippen"] = Tippen,
         ["durchgaenge"] = _durchgaenge,
     };
 
@@ -197,7 +198,7 @@ public class WortImposter : ImposterBasis
             v["hilfe"] = imposter && _hilfswort ? _hilfe : null;
             v["kategorie"] = imposter && !_kategorieZeigen && !offen ? null : kategorie;
         }
-        v["tippen"] = _tippen;
+        v["tippen"] = Tippen;
         v["durchgang"] = _durchgang;
         v["durchgaenge"] = _durchgaenge;
         v["hinweise"] = _hinweise;

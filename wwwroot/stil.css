@@ -115,8 +115,20 @@ input::placeholder { color: var(--leise); opacity: .75; font-weight: 500; }
 .leute span { display: block; font-weight: 700; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .leute small { font-size: .82rem; opacity: .8; }
 .weg { opacity: .4; }
-.spielkopf h2 { font-size: 1.7rem; line-height: 1.1; margin-bottom: 4px; }
-.spielkopf p, .zusammen, .zeile small { color: var(--leise); }
+.spielfrage { font-size: 1.7rem; line-height: 1.1; }
+.modi { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.modi button { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 13px 14px; border-radius: 18px; background: var(--feld); text-align: left; line-height: 1.22; }
+.modi b { font-size: 1.08rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: break-word; hyphens: manual; }
+.modi span { font-size: .92rem; color: var(--leise); }
+.modi [aria-pressed=true] { background: var(--f); color: #23203a; }
+.modi [aria-pressed=true] span { color: inherit; }
+.anleitung { padding: 16px 18px; border-radius: 18px; background: var(--f); color: #23203a; }
+.anleitung h2 { font-size: 1.35rem; line-height: 1.1; margin-bottom: 9px; }
+.anleitung ol { display: grid; gap: 7px; counter-reset: schritt; font-weight: 700; line-height: 1.25; }
+.anleitung li { counter-increment: schritt; display: grid; grid-template-columns: 1.3em 1fr; }
+.anleitung li::before { content: counter(schritt); font-weight: 800; font-size: 1.2em; line-height: 1; }
+.anleitung p { margin-top: 10px; font-size: .95rem; line-height: 1.3; }
+.zusammen, .zeile small { color: var(--leise); }
 #optionen { display: grid; gap: 14px; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; font-weight: 700; }
 .zeile small { font-weight: 500; margin-left: 4px; }

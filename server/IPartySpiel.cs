@@ -40,5 +40,8 @@ public static class SpieleRegal
         ["glatt-gelogen"] = fragen => new GlattGelogen(fragen),
         ["wort-imposter"] = _ => new WortImposter(),
         ["circa-imposter"] = _ => new CircaImposter(),
+        ["zeichen-imposter"] = _ => new ZeichenImposter(),
+        ["wer-hats-geschrieben"] = _ => new WerHatsGeschrieben(),
+        ["gleicher-gedanke"] = _ => new GleicherGedanke(),
     };
 }

@@ -170,7 +170,9 @@
 
   Kiste.spiele['glatt-gelogen'] = {
     name: 'Glatt gelogen',
-    kurz: 'Alle beantworten dieselbe Frage. Danach findet ihr die echte Antwort: 100 Punkte, wenn du richtig liegst, 50 für jeden, der auf deine reinfällt.',
+    satz: 'Lüg gut, finde die Wahrheit.',
+    schritte: ['Erfinde eine glaubwürdige Antwort auf die Frage.', 'Alle Lügen und die echte Antwort erscheinen.', 'Finde die echte.'],
+    punkte: '100 für die echte Antwort, 50 für jeden, der auf deine reinfällt.',
     lobby, lobbyNeu, schirm,
     zeitUm() {
       if (!Kiste.stand?.laeuft || sp().fertig?.includes(Kiste.stand.ich)) return;

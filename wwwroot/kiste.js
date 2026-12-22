@@ -1,5 +1,5 @@
 // Rahmen für alle Spiele: Verbindung, Startseite, Lobby, Spielerliste, Uhr.
-// Ein Spiel meldet sich über Kiste.spiele['id'] = { name, kurz, regeln, lobby(), lobbyNeu(), schirm() } an.
+// Ein Spiel meldet sich über Kiste.spiele['id'] = { name, satz, schritte, punkte, lobby(), lobbyNeu(), schirm() } an.
 const Kiste = (() => {
   const $ = (s, e = document) => e.querySelector(s);
   const buehne = $('#buehne');
@@ -63,6 +63,8 @@ const Kiste = (() => {
       const rest = p.spiel?.restMs;
       uhrEnde = rest == null ? null : performance.now() + rest;
       zeichnen();
+    } else if (p.t === 'live') {
+      if (stand?.laeuft) spiele[stand.spielId]?.live?.(p);
     } else if (p.t === 'fehler') {
       ausstehend = null;
       if (p.raumWeg) {
@@ -87,16 +89,18 @@ const Kiste = (() => {
   // Baut einen Schirm nur neu auf, wenn sich sein Name ändert. So bleibt beim Tippen alles stehen.
   function zeige(s) {
     if (s.name !== schirmName) {
+      // Beim Durchtippen der Spiele in der Lobby soll die Seite nicht nach oben springen.
+      const hoehe = schirmName?.startsWith('lobby-') && s.name.startsWith('lobby-') ? scrollY : 0;
       schirmName = s.name;
       uhrGesamt = 0; uhrLief = false;
       document.body.dataset.grund = s.grund;
       buehne.innerHTML = s.html;
-      scrollTo(0, 0);
       const farbe = getComputedStyle(document.body).backgroundColor;
       $('meta[name=theme-color]').content = farbe;
       s.fertig?.(buehne);
-    }
-    s.neu?.(buehne);
+      s.neu?.(buehne);
+      scrollTo(0, hoehe);
+    } else s.neu?.(buehne);
     uhrMalen();
   }
 
@@ -167,6 +171,7 @@ const Kiste = (() => {
   };
 
   // ---------- Lobby ----------
+  const reihenfolge = ['glatt-gelogen', 'wort-imposter', 'zeichen-imposter', 'circa-imposter', 'wer-hats-geschrieben', 'gleicher-gedanke'];
   function link() {
     const lokal = ['localhost', '127.0.0.1'].includes(location.hostname);
     const basis = stand.teilen?.startsWith('https') || lokal ? stand.teilen || location.origin : location.origin;
@@ -186,8 +191,8 @@ const Kiste = (() => {
           <p class="klein">Tipp auf deine Figur für ein anderes Gesicht.</p>
         </section>
         <section class="unten">
-          <div class="spielkopf"><h2>${esc(spiel.name)}</h2><p>${esc(spiel.kurz)}</p></div>
-          ${Object.keys(spiele).length > 1 && host ? `<div class="wahl">${Object.entries(spiele).map(([id, s]) => `<button data-tu="spielwahl" data-id="${id}" aria-pressed="${id === stand.spielId}">${esc(s.name)}</button>`).join('')}</div>` : ''}
+          ${host ? `<h2 class="spielfrage">Was spielt ihr?</h2><div class="modi">${reihenfolge.map((id, i) => `<button class="f${i % 6}" data-tu="spielwahl" data-id="${id}" aria-pressed="${id === stand.spielId}"><b>${esc(spiele[id].name)}</b><span>${esc(spiele[id].satz)}</span></button>`).join('')}</div>` : ''}
+          <div class="anleitung f${reihenfolge.indexOf(stand.spielId) % 6}"><h2>${host ? "So geht's" : esc(spiel.name)}</h2><ol>${spiel.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p><b>Punkte:</b> ${esc(spiel.punkte)}</p></div>
           <div id="optionen">${spiel.lobby(host)}</div>
           <div class="fuss" id="lobbyfuss"></div>
         </section></main>`,

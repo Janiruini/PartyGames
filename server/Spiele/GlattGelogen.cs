@@ -188,10 +188,12 @@ public class GlattGelogen(Fragenkiste fragen) : IPartySpiel
     /// <summary>Steht dieselbe Antwort schon bei jemand anderem oder ist es die echte? Ein Artikel davor macht sie zu einer neuen.</summary>
     private bool SchonVergeben(string id, string text)
     {
-        var x = string.Concat(Woerter(text));
         return _texte.Where(t => t.Key != id).Select(t => t.Value).Append(Aktuell.Antwort).Concat(Aktuell.Auch)
-            .Any(y => string.Concat(Woerter(y)) == x);
+            .Any(y => Gleich(y, text));
     }
+
+    /// <summary>Strenger als Vergleichbar: Artikel zählen mit, nur Groß/Klein, Umlaute und Satzzeichen sind egal.</summary>
+    internal static bool Gleich(string a, string b) => string.Concat(Woerter(a)) == string.Concat(Woerter(b));
 
     /// <summary>Kleinschreibung, Umlaute, Satzzeichen und Artikel sollen keinen Unterschied machen.</summary>
     internal static string Vergleichbar(string text)

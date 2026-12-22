@@ -22,16 +22,18 @@ Benötigt wird das .NET 11 SDK.
 Namen in `data/kategorien.json`. `werkzeug/fragen_pruefen.py` sucht Formatfehler und Dubletten.
 
 Wörter für Imposter stehen in `data/woerter`, Schätzfragen für Circa-Imposter in `data/schaetzen`.
+Fragen für Wer hat's geschrieben? und Begriffe für Gleicher Gedanke stehen in `data/zettel`.
+Zeichen-Imposter nimmt dieselben Wörter wie Imposter.
 Was gute Einträge ausmacht, steht in den beiden `data/ANLEITUNG-*.md`.
 
 ## Ein weiteres Spiel einbauen
 
 1. `server/Spiele/MeinSpiel.cs`: Klasse, die `IPartySpiel` umsetzt.
 2. In `SpieleRegal` (`server/IPartySpiel.cs`) mit einer ID eintragen.
-3. `wwwroot/spiele/mein-spiel.js` mit `Kiste.spiele['mein-spiel'] = { name, kurz, lobby, lobbyNeu, schirm }`
-   anlegen und in `index.html` einbinden.
+3. `wwwroot/spiele/mein-spiel.js` mit `Kiste.spiele['mein-spiel'] = { name, satz, schritte, punkte, lobby, lobbyNeu, schirm }`
+   anlegen, in `kiste.js` bei `reihenfolge` eintragen und in `index.html` einbinden.
 
-Lobby, Partycode, Figuren, Wiederverbinden, Uhr und Siegerehrung sind schon da. Ab zwei Spielen zeigt die Lobby eine Auswahl.
+Lobby, Partycode, Figuren, Wiederverbinden, Uhr und Siegerehrung sind schon da. `satz`, `schritte` und `punkte` sind die Kurzanleitung im Auswahlmenü.
 
 ## Dauerhaft online stellen
 

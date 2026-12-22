@@ -154,6 +154,13 @@ public class Raum(string code, Fragenkiste fragen)
     public static void Fehler(Spieler s, string text) =>
         s.Leitung?.Writer.TryWrite(JsonSerializer.Serialize(new { t = "fehler", text }, Json));
 
+    /// <summary>Kurze Meldung an alle anderen, ohne den ganzen Spielstand neu zu schicken.</summary>
+    public void Funken(object nachricht, string ausser)
+    {
+        var text = JsonSerializer.Serialize(nachricht, Json);
+        foreach (var s in Spieler.Where(s => s.Id != ausser && s.Online && !s.Gegangen)) s.Leitung!.Writer.TryWrite(text);
+    }
+
     public void AnAlle()
     {
         var liste = Spieler.Where(s => !s.Gegangen || Spiel.Laeuft)

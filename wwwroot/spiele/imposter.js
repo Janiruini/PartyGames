@@ -1,16 +1,17 @@
-// Imposter und Circa-Imposter. Beide teilen sich Diskussion, Abstimmung und Auflösung.
+// Imposter, Zeichen-Imposter und Circa-Imposter. Alle teilen sich Diskussion, Abstimmung und Auflösung.
 (() => {
   const { $, esc, sende, melden, spieler, kopf, aktionen } = Kiste;
   const sp = () => Kiste.stand.spiel;
   const ichId = () => Kiste.stand.ich;
   const istCirca = () => Kiste.stand.spielId === 'circa-imposter';
+  const istZeichen = () => Kiste.stand.spielId === 'zeichen-imposter';
   const fertigIch = () => sp().fertig.includes(ichId());
   const namen = ids => ids.map(i => esc(spieler(i).name)).join(', ').replace(/, ([^,]*)$/, ' und $1');
   const mehrere = () => sp().imposterZahl > 1;
 
   // Was nur auf diesem Gerät gilt, wird jede Runde geleert.
   let runde = null, lokal = {};
-  const neuLokal = () => ({ gesehen: false, wahl: [], hinweis: '', tipp: '', zahl: null, schritt: null, sichtbar: false });
+  const neuLokal = () => ({ gesehen: false, wahl: [], hinweis: '', tipp: '', zahl: null, schritt: null, sichtbar: false, strich: null, nurVon: null });
 
   // ---------- Lobby ----------
   const knoepfe = (feld, liste) => `<div class="wahl" role="group" data-feld="${feld}">${liste.map(([w, t]) => `<button data-tu="imp-setz" data-feld="${feld}" data-wert="${esc(JSON.stringify(w))}">${t}</button>`).join('')}</div>`;
@@ -24,8 +25,8 @@
 
   const lobbyWort = host => !host ? '<p class="zusammen" id="zusammen"></p>' : `
     ${rundenZeile}${imposterZeile}
-    ${zeile('Hinweise', 'tippen', [[false, 'Laut sagen'], [true, 'Eintippen']])}
-    ${zeile('Hinweise pro Person', 'durchgaenge', [[1, '1'], [2, '2'], [3, '3']])}
+    ${istZeichen() ? '' : zeile('Hinweise', 'tippen', [[false, 'Laut sagen'], [true, 'Eintippen']])}
+    ${zeile(istZeichen() ? 'Striche pro Person' : 'Hinweise pro Person', 'durchgaenge', [[1, '1'], [2, '2'], [3, '3']])}
     ${zeile('Hilfswort für den Imposter', 'hilfswort', anAus)}
     ${zeile('Imposter sieht die Kategorie', 'kategorieZeigen', anAus)}
     ${redeZeile}
@@ -46,7 +47,7 @@
     const alle = kat && e.kategorien.length === kat.length;
     if (!host) {
       const teile = [`${e.runden} ${e.runden === 1 ? 'Runde' : 'Runden'}, ${e.imposter === 1 ? 'ein' : e.imposter} Imposter.`];
-      if (kat) teile.push(e.tippen ? 'Hinweise werden getippt.' : 'Hinweise werden laut gesagt.', alle ? 'Alle Kategorien.' : kat.filter(k => e.kategorien.includes(k.id)).map(k => k.name).join(', ') + '.');
+      if (kat) teile.push(istZeichen() ? `Jeder zieht ${e.durchgaenge} ${e.durchgaenge === 1 ? 'Strich' : 'Striche'}.` : e.tippen ? 'Hinweise werden getippt.' : 'Hinweise werden laut gesagt.', alle ? 'Alle Kategorien.' : kat.filter(k => e.kategorien.includes(k.id)).map(k => k.name).join(', ') + '.');
       else teile.push(e.andereFrage ? 'Der Imposter bekommt heimlich eine andere Frage.' : 'Der Imposter sieht nur einen Hinweis.');
       $('#zusammen', el).textContent = teile.join(' ');
       return;
@@ -85,8 +86,8 @@
     $('#leute', el).innerHTML = s.dabeiIds.map(id => ({ id, ...spieler(id) })).filter(p => !p.weg).map(p =>
       `<li class="${p.online ? klasse(p.id) : 'weg'}">${Figuren.bild(p.figur)}<span>${esc(p.name)}</span><small>${p.online ? esc(text(p.id)) : 'ist kurz weg'}</small></li>`).join('');
   }
-  const zuschauer = () => schirm('zuschauen', 'warten', rahmen(titel('Gleich bist du dabei.', 'Zur nächsten Runde steigst du mit ein.') + '<ul class="leute gross" id="leute"></ul>', '<p class="wartet">Schau den anderen auf die Finger.</p>' + draengeln('Phase überspringen')),
-    { neu: el => leute(el, () => '') });
+  const zuschauer = () => schirm('zuschauen', 'warten', rahmen(titel('Gleich bist du dabei.', 'Zur nächsten Runde steigst du mit ein.') + '<ul class="leute gross" id="leute"></ul>', '<p class="wartet">Schau den anderen auf die Finger.</p><div id="zettel"></div>' + draengeln('Phase überspringen')),
+    { neu: el => { leute(el, () => ''); if (istZeichen()) $('#zettel', el).innerHTML = zettel(); } });
 
   // Karte mit dem Geheimnis. Der Inhalt steht nur auf der Seite, solange jemand draufdrückt.
   const karte = (klein = false) => `<button class="geheimkarte ${klein ? 'klein-karte' : ''}" id="karte" aria-label="Gedrückt halten, um dein Wort zu sehen"></button>`;
@@ -126,6 +127,7 @@
 
   const zettel = () => {
     const s = sp();
+    if (istZeichen()) return bild();
     if (!s.tippen || !s.hinweise.length) return '';
     return `<ul class="zettel">${s.dabeiIds.filter(id => s.hinweise.some(h => h.id === id)).map(id => `<li>${Figuren.bild(spieler(id).figur)}<span>${esc(spieler(id).name)}</span><b>${s.hinweise.filter(h => h.id === id).map(h => h.text ? esc(h.text) : '–').join(', ')}</b></li>`).join('')}</ul>`;
   };
@@ -159,6 +161,81 @@
       });
   }
   aktionen['imp-gesagt'] = () => sende('gesagt');
+
+  // ---------- Zeichen-Imposter: reihum ein Strich ----------
+  const farbeVon = id => Figuren.farbe(spieler(id).figur);
+  const punkteText = p => p.map((z, i) => z + (i % 2 ? ' ' : ',')).join('');
+  const strichHtml = s => `<polyline data-von="${s.id}" class="${lokal.nurVon && lokal.nurVon !== s.id ? 'blass' : ''}" stroke="${farbeVon(s.id)}" points="${punkteText(s.p)}"/>`;
+  const bild = (meins = false) => `<div><svg class="blatt ${meins ? 'meins' : ''}" id="blatt" viewBox="0 0 1000 1000" role="img" aria-label="Euer Bild"><g id="striche">${sp().striche.map(strichHtml).join('')}</g><polyline id="live"/></svg>
+    ${meins ? '' : `<div class="farben">${sp().dabeiIds.map(id => `<button data-tu="imp-nur" data-id="${id}" aria-pressed="${lokal.nurVon === id}"><i style="background:${farbeVon(id)}"></i>${esc(spieler(id).name)}</button>`).join('')}</div>`}</div>`;
+  // Tipp auf einen Namen: nur dessen Striche bleiben kräftig.
+  aktionen['imp-nur'] = b => {
+    lokal.nurVon = lokal.nurVon === b.dataset.id ? null : b.dataset.id;
+    document.querySelectorAll('.farben button').forEach(k => k.setAttribute('aria-pressed', k.dataset.id === lokal.nurVon));
+    document.querySelectorAll('#striche polyline').forEach(p => p.classList.toggle('blass', !!lokal.nurVon && p.dataset.von !== lokal.nurVon));
+  };
+  function liveMalen(id, p) {
+    const l = $('#live');
+    if (!l) return;
+    l.setAttribute('stroke', farbeVon(id));
+    l.setAttribute('points', punkteText(p));
+  }
+
+  function zeichenSchirm() {
+    const s = sp(), dran = s.dran === ichId(), wer = esc(spieler(s.dran).name);
+    const zug = s.striche.length + '-' + s.durchgang + '-' + s.dran;
+    if (lokal.zug !== zug) { lokal.zug = zug; lokal.strich = null; }
+    return schirm(`zeichnen-${s.durchgang}-${s.dran}`, dran ? 'waehlen' : 'warten',
+      rahmen(titel(dran ? 'Du bist dran!' : `${wer} zeichnet.`, dran ? 'Ein Strich, ohne abzusetzen. Nicht zu deutlich!' : `Strich ${s.durchgang} von ${s.durchgaenge}.`),
+        `${bild(dran)}${dran ? '<button class="knopf breit" data-tu="imp-strich" id="strichfertig" disabled></button>' : draengeln(`${wer} überspringen`)}${karte(true)}`), {
+        fertig(el) { karteScharf(el); if (dran) stiftScharf(el); },
+        neu(el) { $('#striche', el).innerHTML = sp().striche.map(strichHtml).join(''); },
+      });
+  }
+
+  const MAX_ZAHLEN = 400; // mehr nimmt der Server nicht
+  function stiftScharf(el) {
+    const blatt = $('#blatt', el), knopf = $('#strichfertig', el);
+    let finger = null, abstand = 8, gesendet = 0;
+    const malen = () => {
+      const da = !!lokal.strich;
+      if (da) liveMalen(ichId(), lokal.strich);
+      knopf.disabled = !da || finger != null;
+      knopf.textContent = da ? 'Strich passt' : 'Zeichne einen Strich';
+    };
+    const punkt = e => {
+      const r = blatt.getBoundingClientRect(), hier = (v, a, b) => Math.max(0, Math.min(1000, Math.round((v - a) / b * 1000)));
+      return [hier(e.clientX, r.left, r.width), hier(e.clientY, r.top, r.height)];
+    };
+    const funken = () => { gesendet = performance.now(); sende('live', { p: lokal.strich }); };
+    blatt.addEventListener('pointerdown', e => {
+      if (finger != null || e.button > 0) return;
+      e.preventDefault();
+      finger = e.pointerId; abstand = 8;
+      blatt.setPointerCapture(finger);
+      // Der zweite Versuch ersetzt den ersten.
+      const [x, y] = punkt(e);
+      lokal.strich = [x, y, x, y];
+      malen();
+    });
+    blatt.addEventListener('pointermove', e => {
+      if (e.pointerId !== finger) return;
+      for (const t of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) {
+        const [x, y] = punkt(t), p = lokal.strich;
+        if (Math.hypot(x - p.at(-2), y - p.at(-1)) < abstand) continue;
+        p.push(x, y);
+        // Zu lang geworden: jeden zweiten Punkt weglassen und ab jetzt gröber messen.
+        if (p.length >= MAX_ZAHLEN) { lokal.strich = p.filter((_, i) => i % 4 < 2); abstand *= 2; }
+      }
+      malen();
+      if (performance.now() - gesendet > 150) funken();
+    });
+    const los = e => { if (e.pointerId !== finger) return; finger = null; funken(); malen(); };
+    blatt.addEventListener('pointerup', los);
+    blatt.addEventListener('pointercancel', los);
+    malen();
+  }
+  aktionen['imp-strich'] = () => { if (lokal.strich) sende('strich', { p: lokal.strich }); };
 
   // ---------- Circa: Schätzen am Drehrad ----------
   const istJahr = () => !sp().einheit && sp().min >= 1000;
@@ -315,7 +392,7 @@
     const beleg = id => istCirca() ? (s.zahlen[id] == null ? 'keine Zahl' : mitEinheit(s.zahlen[id]))
       : s.tippen ? s.hinweise.filter(h => h.id === id && h.text).map(h => esc(h.text)).join(', ') : '';
     return schirm('abstimmen', 'waehlen', rahmen(titel(mehrere() ? `Wer sind die ${s.imposterZahl} Imposter?` : 'Wer ist der Imposter?') + (istCirca() ? `<p>${esc(s.frage)}</p>` : ''),
-      `<div class="verdacht">${s.dabeiIds.filter(id => id !== ichId() && !spieler(id).weg).map(id => `<button data-tu="imp-waehl" data-id="${id}" aria-pressed="false">${Figuren.bild(spieler(id).figur)}<span>${esc(spieler(id).name)}</span><small>${beleg(id)}</small></button>`).join('')}</div>
+      `${istZeichen() ? bild() : ''}<div class="verdacht">${s.dabeiIds.filter(id => id !== ichId() && !spieler(id).weg).map(id => `<button data-tu="imp-waehl" data-id="${id}" aria-pressed="false">${Figuren.bild(spieler(id).figur)}<span>${esc(spieler(id).name)}</span><small>${beleg(id)}</small></button>`).join('')}</div>
       <div class="fuss klebt"><button class="knopf breit" data-tu="imp-stimme" id="stimme"></button></div>`), { fertig: verdachtMalen });
   }
   function verdachtMalen() {
@@ -383,9 +460,10 @@
   function spielSchirm() {
     const s = sp(), nr = `${Kiste.stand.code}-${Kiste.stand.spielId}-${s.runde}`;
     if (runde !== nr) { runde = nr; lokal = neuLokal(); }
+    if (lokal.phase !== s.phase) { lokal.phase = s.phase; lokal.nurVon = null; }
     if (s.phase === 'aufloesung') return aufloesung();
     if (!s.dabei) return zuschauer();
-    return { karte: karteSchirm, hinweise: hinweisSchirm, schaetzen: schaetzSchirm, diskussion, abstimmung, rettung }[s.phase]();
+    return { karte: karteSchirm, hinweise: istZeichen() ? zeichenSchirm : hinweisSchirm, schaetzen: schaetzSchirm, diskussion, abstimmung, rettung }[s.phase]();
   }
 
   function zeitUm() {
@@ -393,18 +471,31 @@
     const s = sp();
     if (s.phase === 'schaetzen' && lokal.zahl != null) sende('zahl', { wert: lokal.zahl });
     if (s.phase === 'hinweise' && s.dran === ichId() && lokal.hinweis.trim()) sende('hinweis', { text: lokal.hinweis });
+    if (s.phase === 'hinweise' && s.dran === ichId() && lokal.strich) sende('strich', { p: lokal.strich });
     if (s.phase === 'abstimmung' && lokal.wahl.length === s.imposterZahl) sende('stimme', { ids: lokal.wahl });
     if (s.phase === 'rettung' && s.darfRaten && lokal.tipp.trim()) sende('tipp', { text: lokal.tipp });
   }
 
   Kiste.spiele['wort-imposter'] = {
     name: 'Imposter',
-    kurz: 'Alle kennen das geheime Wort, nur der Imposter nicht. Gebt reihum Hinweise und findet ihn: 100 Punkte für den richtigen Verdacht, 200 für den Imposter, wenn er davonkommt.',
+    satz: 'Einer kennt das Wort nicht. Wer?',
+    schritte: ['Alle sehen das geheime Wort, nur der Imposter nicht.', 'Gebt reihum einen Hinweis. Nicht zu deutlich!', 'Stimmt ab, wer geblufft hat.'],
+    punkte: '100 für den richtigen Verdacht, 200 fürs Davonkommen.',
     lobby: lobbyWort, lobbyNeu, schirm: spielSchirm, zeitUm,
+  };
+  Kiste.spiele['zeichen-imposter'] = {
+    name: 'Zeichen-Imposter',
+    satz: 'Ein Bild, ein Strich pro Zug, ein Bluffer.',
+    schritte: ['Alle sehen das geheime Wort, nur der Imposter nicht.', 'Malt reihum am selben Bild, jeder einen Strich.', 'Stimmt ab, wer keinen Plan hatte.'],
+    punkte: '100 für den richtigen Verdacht, 200 fürs Davonkommen.',
+    lobby: lobbyWort, lobbyNeu, schirm: spielSchirm, zeitUm,
+    live: p => liveMalen(p.id, p.p),
   };
   Kiste.spiele['circa-imposter'] = {
     name: 'Circa-Imposter',
-    kurz: 'Alle schätzen dieselbe Zahl, nur der Imposter hatte eine andere Frage. Wessen Zahl passt nicht? 100 Punkte für den richtigen Verdacht, 200 fürs Davonkommen, 50 für die beste Schätzung.',
+    satz: 'Eine Zahl passt nicht. Wessen?',
+    schritte: ['Alle schätzen eine Zahl. Der Imposter kennt eure Frage nicht.', 'Die Zahlen werden aufgedeckt.', 'Stimmt ab, wer danebenliegt.'],
+    punkte: '100 für den richtigen Verdacht, 200 fürs Davonkommen, 50 für die beste Schätzung.',
     lobby: lobbyCirca, lobbyNeu, schirm: spielSchirm, zeitUm,
   };
 })();

@@ -85,3 +85,13 @@
   .imp .unten { justify-content: safe center; }
   .rad { width: 280px; }
 }
+
+/* Zeichen-Imposter: Das Blatt bleibt auch im Dunkeln weiß, damit alle dieselben Farben sehen. */
+.blatt { display: block; width: min(100%, 62dvh); margin: 0 auto; aspect-ratio: 1; background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 4px #23203a; }
+.blatt polyline { fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; transition: opacity .2s; }
+.blatt .blass { opacity: .12; }
+.blatt.meins { touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.farben { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.farben button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--feld); font-size: .95rem; font-weight: 700; }
+.farben i { width: 14px; height: 14px; border-radius: 50%; }
+.farben [aria-pressed=true] { background: var(--tinte); color: var(--blatt); }

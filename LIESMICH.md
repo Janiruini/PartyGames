@@ -21,6 +21,9 @@ Benötigt wird das .NET 11 SDK.
 `alt` sind Schreibweisen, die auch als richtig gewusst zählen. Eine neue Kategorie braucht zusätzlich einen
 Namen in `data/kategorien.json`. `werkzeug/fragen_pruefen.py` sucht Formatfehler und Dubletten.
 
+Wörter für Imposter stehen in `data/woerter`, Schätzfragen für Circa-Imposter in `data/schaetzen`.
+Was gute Einträge ausmacht, steht in den beiden `data/ANLEITUNG-*.md`.
+
 ## Ein weiteres Spiel einbauen
 
 1. `server/Spiele/MeinSpiel.cs`: Klasse, die `IPartySpiel` umsetzt.

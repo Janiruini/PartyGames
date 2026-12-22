@@ -1,0 +1,87 @@
+/* Ergänzt stil.css um das, was nur die Imposter-Spiele brauchen. */
+.wahl { flex-wrap: wrap; }
+.erklaer { color: var(--leise); margin-top: -8px; font-size: .95rem; }
+.imp .warttext { margin-bottom: 8px; }
+.imp .siegerbild { justify-content: flex-start; margin-bottom: 8px; }
+.imp .siegerbild .figur { width: min(30vw, 190px); }
+.draengeln { align-self: center; color: var(--leise); font-weight: 600; font-size: .95rem; display: block; margin: 0 auto; }
+.mitte { text-align: center; font-size: .92rem; padding-top: 8px; }
+
+/* Geheime Karte */
+.geheimkarte { position: relative; width: 100%; min-height: 230px; padding: 22px; border-radius: 26px; display: grid; place-items: center; text-align: center; color: #23203a;
+  background: repeating-linear-gradient(45deg, #ff9ec2 0 16px, #ffb3cf 16px 32px); box-shadow: inset 0 0 0 7px #fff, inset 0 0 0 10px #23203a;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .15s; }
+.geheimkarte.offen { background: #fff; transform: scale(1.015); }
+.geheimkarte span { display: grid; gap: 6px; justify-items: center; max-width: 100%; pointer-events: none; }
+.geheimkarte small { font-size: 1rem; font-weight: 700; }
+.rueck { background: #fff; border-radius: 18px; padding: 12px 22px; }
+.rueck b { font-size: 3.6rem; line-height: 1; font-weight: 800; }
+.vorn b { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; hyphens: auto; }
+.vorn b.langes { font-size: clamp(1.5rem, 6.500vw, 2.2rem); }
+.vorn em { font-style: normal; background: #ffc93c; border-radius: 12px; padding: 6px 14px; margin-top: 6px; }
+.klein-karte { min-height: 104px; border-radius: 20px; padding: 14px; }
+.klein-karte .rueck { grid-auto-flow: column; align-items: center; gap: 12px; padding: 8px 18px; }
+.klein-karte .rueck b { font-size: 1.8rem; }
+.klein-karte .vorn { gap: 2px; }
+.klein-karte .vorn b { font-size: 1.6rem; }
+.klein-karte .vorn em { margin: 0; padding: 2px 12px; }
+
+/* Hinweiszettel und Stimmen */
+.zettel, .stimmen, .zahlen { display: grid; gap: 6px; }
+.zettel li, .stimmen li { display: flex; align-items: center; gap: 10px; }
+.zettel li { background: var(--feld); border-radius: 14px; padding: 7px 14px 7px 10px; }
+.zettel .figur, .stimmen .figur { width: 32px; flex: none; }
+.zettel span { flex: 1; color: var(--leise); }
+.zettel b { overflow-wrap: anywhere; text-align: right; font-weight: 800; }
+.stimmen { color: var(--leise); }
+.stimmen b { color: var(--tinte); }
+.stimmen .treffer { color: #14784a; }
+[data-licht=dunkel] .stimmen .treffer { color: #7edba6; }
+
+/* Drehrad */
+.anzeige { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.anzeige input { width: 100%; min-height: 64px; text-align: center; font-size: clamp(2.2rem, 11vw, 3.2rem); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; padding: 0 8px; }
+.anzeige span { font-weight: 700; color: var(--leise); }
+.rad { position: relative; width: min(68vw, 260px); aspect-ratio: 1; margin: 2px auto; border-radius: 50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.rad:active { cursor: grabbing; }
+.rad::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -7px; translate: -50% 0; border: 11px solid transparent; border-top: 17px solid var(--rot); border-bottom: 0; }
+.scheibe { position: absolute; inset: 0; border-radius: 50%; background: #ffc93c; box-shadow: inset 0 0 0 7px #23203a; }
+[data-licht=dunkel] .scheibe { box-shadow: inset 0 0 0 7px #fdf3e1; background: #f0543c; }
+.scheibe i { position: absolute; left: calc(50% - 2px); top: 13px; width: 4px; height: calc(50% - 13px); transform-origin: 50% 100%; }
+.scheibe i::before { content: ""; display: block; width: 4px; height: 13px; border-radius: 2px; background: #23203a; }
+.scheibe i:nth-child(5n+1)::before { height: 22px; }
+.scheibe b { position: absolute; left: 50%; top: 17%; width: 21%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: #23203a; }
+.nabe { position: absolute; inset: 33%; border-radius: 50%; background: var(--blatt); display: grid; place-items: center; font-weight: 800; pointer-events: none; }
+.stufen { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.stufen span { font-size: .92rem; color: var(--leise); margin-right: 4px; }
+.stufen button { min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 12px; background: var(--feld); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stufen [aria-pressed=true] { background: var(--tinte); color: var(--blatt); }
+
+/* Aufgedeckte Zahlen */
+.zahlen li { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 14px; }
+.zahlen .figur { width: 42px; flex: none; }
+.zahlen div { flex: 1; min-width: 0; }
+.zahlen p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.zahlen p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zahlen b { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.zahlen i { display: block; height: 9px; border-radius: 5px; margin-top: 3px; }
+.zahlen .schuldig { background: var(--feld); box-shadow: inset 0 0 0 3px var(--rot); }
+.meinefrage { background: var(--feld); border-radius: 16px; padding: 12px 16px; }
+
+/* Verdächtige */
+.verdacht { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.verdacht button { background: var(--feld); border-radius: 20px; padding: 14px 8px 12px; display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; transition: transform .15s; }
+.verdacht .figur { width: 70px; }
+.verdacht span { font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.verdacht small { font-size: .92rem; overflow-wrap: anywhere; }
+.verdacht [aria-pressed=true] { background: var(--tinte); color: var(--blatt); transform: scale(1.03); }
+
+/* Auflösung */
+.loesung { background: #7edba6; color: #23203a; border-radius: 18px; padding: 14px 18px; }
+.loesung .wort { font-size: 1.9rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.loesung.falsch { background: var(--feld); color: inherit; }
+.tipp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; }
+@media (min-width: 900px) {
+  .imp .unten { justify-content: safe center; }
+  .rad { width: 280px; }
+}

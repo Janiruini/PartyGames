@@ -38,5 +38,7 @@ public static class SpieleRegal
     public static readonly Dictionary<string, Func<Fragenkiste, IPartySpiel>> Alle = new()
     {
         ["glatt-gelogen"] = fragen => new GlattGelogen(fragen),
+        ["wort-imposter"] = _ => new WortImposter(),
+        ["circa-imposter"] = _ => new CircaImposter(),
     };
 }

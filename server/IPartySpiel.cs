@@ -45,5 +45,6 @@ public static class SpieleRegal
         ["zeichen-imposter"] = _ => new ZeichenImposter(),
         ["wer-hats-geschrieben"] = _ => new WerHatsGeschrieben(),
         ["gleicher-gedanke"] = _ => new GleicherGedanke(),
+        ["geheimzahl"] = _ => new Geheimzahl(),
     };
 }

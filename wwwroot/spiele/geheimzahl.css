@@ -1,0 +1,22 @@
+/* Geheimzahl */
+.skala { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 18px; }
+.skala li { display: grid; place-items: center; min-width: 0; height: 40px; border-radius: 10px; background: rgb(255 255 255 / .35); font-weight: 800; font-variant-numeric: tabular-nums; }
+[data-licht=dunkel] .skala li { background: rgb(255 255 255 / .12); }
+.skala li.gz-ziel, [data-licht=dunkel] .skala li.gz-ziel { background: var(--tinte); color: var(--blatt); transform: scale(1.12); }
+.skala .gz-tipp { box-shadow: 0 0 0 3px var(--tinte); }
+.skala .gz-ziel.gz-tipp { box-shadow: 0 0 0 3px var(--grund), 0 0 0 6px var(--tinte); }
+.pole { display: flex; justify-content: space-between; margin-top: 8px; }
+.grosszahl { font-size: clamp(6rem, 32vw, 11rem); font-weight: 800; line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.zahlenfeld { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+.zahlenfeld button { min-height: 62px; border-radius: 16px; background: var(--feld); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.zahlenfeld [aria-pressed=true] { background: var(--tinte); color: var(--blatt); }
+.vorschlaege { display: grid; gap: 8px; }
+.vorschlaege button { min-height: 48px; padding: 9px 16px; border-radius: 14px; background: var(--f); color: #23203a; text-align: left; font-weight: 700; line-height: 1.25; }
+.verhoer { display: grid; gap: 12px; }
+.verhoer article { padding: 14px 16px; border-radius: 18px; background: var(--feld); }
+.verhoer h3 { font-size: 1rem; line-height: 1.25; margin-bottom: 8px; overflow-wrap: anywhere; }
+.verhoer li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.verhoer .figur { width: 34px; flex: none; }
+.verhoer li div { min-width: 0; line-height: 1.2; }
+.verhoer b { display: block; font-size: 1.15rem; font-weight: 800; overflow-wrap: anywhere; }
+.verhoer small { color: var(--leise); }

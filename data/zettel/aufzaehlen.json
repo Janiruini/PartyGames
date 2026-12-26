@@ -1,0 +1,156 @@
+[
+ {
+  "id": "welt",
+  "name": "Welt & Orte",
+  "texte": [
+   "Länder in Europa",
+   "Länder in Afrika",
+   "Länder in Asien",
+   "Länder in Amerika",
+   "Hauptstädte",
+   "Deutsche Städte",
+   "Deutsche Bundesländer",
+   "Inseln",
+   "Flüsse",
+   "Berge und Gebirge",
+   "Urlaubsländer",
+   "Sehenswürdigkeiten",
+   "Städte in den USA",
+   "Städte in Italien",
+   "Sprachen",
+   "Währungen"
+  ]
+ },
+ {
+  "id": "marken",
+  "name": "Marken & Technik",
+  "texte": [
+   "Automarken",
+   "Automodelle",
+   "Modemarken",
+   "Schuhmarken",
+   "Handymarken",
+   "Biermarken",
+   "Getränkemarken",
+   "Schokoriegel und Süßigkeiten",
+   "Supermärkte und Läden",
+   "Fast-Food-Ketten",
+   "Apps",
+   "Webseiten",
+   "Elektrogeräte",
+   "Werkzeuge",
+   "Programmiersprachen",
+   "Fluggesellschaften"
+  ]
+ },
+ {
+  "id": "essen",
+  "name": "Essen & Trinken",
+  "texte": [
+   "Obstsorten",
+   "Gemüsesorten",
+   "Pizzabeläge",
+   "Eissorten",
+   "Käsesorten",
+   "Nudelsorten",
+   "Cocktails",
+   "Alkoholfreie Getränke",
+   "Kuchen und Torten",
+   "Gewürze und Kräuter",
+   "Suppen und Eintöpfe",
+   "Brotaufstriche",
+   "Fleisch und Wurst",
+   "Fische und Meerestiere",
+   "Typisch deutsche Gerichte",
+   "Italienische Gerichte"
+  ]
+ },
+ {
+  "id": "natur",
+  "name": "Tiere & Natur",
+  "texte": [
+   "Tiere mit vier Beinen",
+   "Hunderassen",
+   "Vögel",
+   "Meerestiere",
+   "Insekten",
+   "Tiere im Zoo",
+   "Tiere auf dem Bauernhof",
+   "Tiere mit Fell",
+   "Bäume",
+   "Blumen",
+   "Dinosaurier",
+   "Planeten und Himmelskörper",
+   "Wetterarten",
+   "Edelsteine und Metalle",
+   "Körperteile",
+   "Krankheiten"
+  ]
+ },
+ {
+  "id": "pop",
+  "name": "Film, Musik & Sport",
+  "texte": [
+   "Filme",
+   "Serien",
+   "Zeichentrickfilme",
+   "Schauspielerinnen und Schauspieler",
+   "Sängerinnen und Sänger",
+   "Bands",
+   "Deutschrapper",
+   "Musikinstrumente",
+   "Musikrichtungen",
+   "Videospiele",
+   "Brettspiele und Kartenspiele",
+   "Superhelden",
+   "Sportarten",
+   "Fußballvereine",
+   "Fußballspieler",
+   "Märchen"
+  ]
+ },
+ {
+  "id": "alltag",
+  "name": "Alltag",
+  "texte": [
+   "Berufe",
+   "Schulfächer",
+   "Möbel",
+   "Dinge in der Küche",
+   "Dinge im Badezimmer",
+   "Dinge im Kinderzimmer",
+   "Dinge in einer Handtasche",
+   "Kleidungsstücke",
+   "Farben",
+   "Hobbys",
+   "Mädchennamen",
+   "Jungennamen",
+   "Tänze",
+   "Fahrzeuge",
+   "Dinge im Baumarkt",
+   "Dinge, die man am Strand braucht"
+  ]
+ },
+ {
+  "id": "party",
+  "name": "Party & Quatsch",
+  "texte": [
+   "Ausreden fürs Zuspätkommen",
+   "Kosenamen",
+   "Harmlose Schimpfwörter",
+   "Dinge, die stinken",
+   "Dinge, die laut sind",
+   "Dinge, die rund sind",
+   "Dinge, die rot sind",
+   "Dinge, die teuer sind",
+   "Dinge, die glücklich machen",
+   "Gründe zum Schlussmachen",
+   "Schlechte Geschenke",
+   "Dinge, vor denen man Angst hat",
+   "Dinge, die man nicht beim ersten Date sagt",
+   "Partyspiele",
+   "Dinge unter dem Bett",
+   "Dinge, die man verleiht und nie wiedersieht"
+  ]
+ }
+]

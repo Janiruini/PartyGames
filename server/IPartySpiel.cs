@@ -46,5 +46,6 @@ public static class SpieleRegal
         ["wer-hats-geschrieben"] = _ => new WerHatsGeschrieben(),
         ["gleicher-gedanke"] = _ => new GleicherGedanke(),
         ["geheimzahl"] = _ => new Geheimzahl(),
+        ["schon-gesagt"] = _ => new SchonGesagt(),
     };
 }

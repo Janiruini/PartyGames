@@ -33,6 +33,7 @@ Namen in `data/kategorien.json`. `werkzeug/fragen_pruefen.py` sucht Formatfehler
 Wörter für Imposter stehen in `data/woerter`, Schätzfragen für Circa-Imposter in `data/schaetzen`.
 Fragen für Wer hat's geschrieben? und Begriffe für Gleicher Gedanke stehen in `data/zettel`.
 Die Fragevorschläge für Geheimzahl stehen in `data/zettel/skalen.json`, immer nach dem Muster "Ein Tier, von kuschelig bis lebensgefährlich": Das Erste ist die 1, das Letzte die 10.
+Die Kategorien für Schon gesagt! stehen in `data/zettel/aufzaehlen.json`.
 Zeichen-Imposter nimmt dieselben Wörter wie Imposter.
 Was gute Einträge ausmacht, steht in den beiden `data/ANLEITUNG-*.md`.
 

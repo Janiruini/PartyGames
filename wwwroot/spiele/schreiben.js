@@ -1,9 +1,10 @@
-// Wer hat's geschrieben? und Gleicher Gedanke. Beide: alle schreiben gleichzeitig zur selben Aufgabe.
+// Wer hat's geschrieben?, Gleicher Gedanke und Schlechter Rat. Immer: alle schreiben gleichzeitig zur selben Aufgabe.
 (() => {
   const { $, esc, sende, melden, spieler, kopf, aktionen, merk } = Kiste;
   const sp = () => Kiste.stand.spiel;
   const ichId = () => Kiste.stand.ich;
   const istGedanke = () => Kiste.stand.spielId === 'gleicher-gedanke';
+  const istRat = () => Kiste.stand.spielId === 'schlechter-rat';
   const fertigIch = () => sp().fertig.includes(ichId());
   const namen = ids => ids.map(i => esc(spieler(i).name)).join(', ').replace(/, ([^,]*)$/, ' und $1');
 
@@ -19,7 +20,7 @@
         <button data-tu="sch-runden" data-d="-1" aria-label="Weniger Runden">−</button><output id="runden"></output>
         <button data-tu="sch-runden" data-d="1" aria-label="Mehr Runden">+</button></div></div>
       ${wahl('Zeit zum Schreiben', 'sekunden', istGedanke() ? [[20, '20 s'], [30, '30 s'], [60, '1 min'], [0, 'Ohne']] : [[60, '1 min'], [90, '90 s'], [180, '3 min'], [0, 'Ohne']])}
-      ${istGedanke() ? '' : wahl('Antworten pro Frage', 'hoechstens', [[3, '3'], [5, '5'], [8, '8'], [0, 'Alle']])}
+      ${istGedanke() || istRat() ? '' : wahl('Antworten pro Frage', 'hoechstens', [[3, '3'], [5, '5'], [8, '8'], [0, 'Alle']])}
       <div class="zeile"><span>Kategorien <small id="menge"></small></span><button class="textknopf" data-tu="sch-alle" id="alle"></button></div>
       <div class="katzen" id="kategorien">${sp().kategorien.map((k, i) => `<button data-tu="sch-kat" data-id="${k.id}" class="f${i % 6}">${esc(k.name)}</button>`).join('')}</div>`;
   }
@@ -34,7 +35,7 @@
     $('#runden', el).textContent = e.runden;
     el.querySelectorAll('[data-tu=sch-setz]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.wert === e[b.dataset.feld]));
     el.querySelectorAll('#kategorien button').forEach(b => b.setAttribute('aria-pressed', e.kategorien.includes(b.dataset.id)));
-    $('#menge', el).textContent = `${an.reduce((n, k) => n + k.anzahl, 0)} ${istGedanke() ? 'Begriffe' : 'Fragen'}`;
+    $('#menge', el).textContent = `${an.reduce((n, k) => n + k.anzahl, 0)} ${istGedanke() ? 'Begriffe' : istRat() ? 'Probleme' : 'Fragen'}`;
     $('#alle', el).textContent = alle ? 'Alle abwählen' : 'Alle nehmen';
   }
   aktionen['sch-runden'] = b => sende('einstellen', { runden: sp().einstellungen.runden + +b.dataset.d });
@@ -55,8 +56,8 @@
     return {
       name: 'sch-schreiben-' + runde, grund: 'schreiben',
       html: rahmen(frage(), `<form id="antwortform" autocomplete="off">
-          <label for="antwort">${istGedanke() ? 'Was schreiben wohl die anderen?' : 'Deine ehrliche Antwort'}</label>
-          <input id="antwort" maxlength="${sp().maxLaenge}" placeholder="${istGedanke() ? 'Ein Wort' : 'Keiner sieht, dass sie von dir ist'}" enterkeyhint="send">
+          <label for="antwort">${istGedanke() ? 'Was schreiben wohl die anderen?' : istRat() ? 'Dein richtig mieser Rat' : 'Deine ehrliche Antwort'}</label>
+          <input id="antwort" maxlength="${sp().maxLaenge}" placeholder="${istGedanke() ? 'Ein Wort' : istRat() ? 'Je schlechter, desto besser' : 'Keiner sieht, dass sie von dir ist'}" enterkeyhint="send">
           <button class="knopf breit" type="submit">Abschicken</button></form>
         <p class="stand" id="fertigstand"></p>`),
       fertig(el) {
@@ -143,6 +144,25 @@
   };
   aktionen['sch-raten'] = () => sende('raten', { wahl: lokal.wahl });
 
+  // ---------- Schlechter Rat: Liebling wählen ----------
+  function liebling() {
+    const s = sp();
+    return {
+      name: 'sch-liebling-' + runde, grund: 'waehlen',
+      html: rahmen(frage(), `<p class="ansage">Welcher Rat ist herrlich schlecht?</p>
+        <div class="antworten">${s.blaetter.map((b, i) => `<button class="antwort f${i % 6}" data-tu="sch-liebling" data-nr="${b.nr}" ${b.meins ? 'disabled' : ''}><span>${esc(b.text)}</span>${b.meins ? '<small>von dir</small>' : ''}</button>`).join('')}</div>
+        <div class="fuss klebt"><button class="knopf breit" data-tu="sch-stimme" id="stimme"></button></div>`, 'breiter'),
+      fertig: lieblingMalen,
+    };
+  }
+  function lieblingMalen() {
+    document.querySelectorAll('.antwort').forEach(b => b.setAttribute('aria-pressed', +b.dataset.nr === lokal.liebling));
+    $('#stimme').disabled = lokal.liebling == null;
+    $('#stimme').textContent = lokal.liebling == null ? 'Tipp einen Rat an' : 'Der ist es';
+  }
+  aktionen['sch-liebling'] = b => { lokal.liebling = +b.dataset.nr; lieblingMalen(); };
+  aktionen['sch-stimme'] = () => sende('liebling', { nr: lokal.liebling });
+
   // ---------- Auflösung ----------
   const kopfReihe = ids => ids.map(id => `<span title="${esc(spieler(id).name)}">${Figuren.bild(spieler(id).figur)}<small>${esc(spieler(id).name)}</small></span>`).join('');
   function blattListe() {
@@ -154,6 +174,13 @@
       return `<article style="--spaeter:${(i * takt).toFixed(2)}s"><div class="autor">${Figuren.bild(spieler(x.von).figur)}<div><p class="wort">${esc(x.text)}</p><p class="von">von ${esc(spieler(x.von).name)}${falsch ? `, ${falsch} getäuscht` : ''}</p></div></div>
         <div class="waehler">${kopfReihe(richtig) || '<em>Keiner lag richtig</em>'}</div></article>`;
     }).join('');
+  }
+  function ratListe() {
+    const b = sp().blaetter, takt = Math.min(.8, 6 / Math.max(1, b.length));
+    if (!b.length) return '<p class="wartet">Keinem ist etwas eingefallen.</p>';
+    const meiste = b[0].stimmen.length;
+    return b.map((x, i) => `<article class="${meiste && x.stimmen.length === meiste ? 'echt' : ''}" style="--spaeter:${(i * takt).toFixed(2)}s"><div class="autor">${Figuren.bild(spieler(x.von).figur)}<div><p class="wort">${esc(x.text)}</p><p class="von">von ${esc(spieler(x.von).name)}${x.stimmen.length ? `, +${x.stimmen.length * 100}` : ''}</p></div></div>
+        <div class="waehler">${kopfReihe(x.stimmen)}</div></article>`).join('');
   }
   function gruppenListe() {
     const g = sp().gruppen, takt = Math.min(.8, 6 / Math.max(1, g.length)), tag = Kiste.binHost() ? 'button' : 'article';
@@ -170,7 +197,7 @@
         ${gedanke && Kiste.binHost() ? '<button class="knopf zweit breit" data-tu="sch-gleich" id="gleich" hidden></button><p class="stand mitte" id="gleichtipp">Meint zweimal dasselbe? Tipp beide an.</p>' : ''}
         <ol class="tabelle" id="punkte"></ol><div class="fuss klebt" id="weiter"></div>`, 'breiter'),
       neu(el) {
-        const s = sp(), html = gedanke ? gruppenListe() : blattListe(), liste = $('#liste', el);
+        const s = sp(), html = gedanke ? gruppenListe() : istRat() ? ratListe() : blattListe(), liste = $('#liste', el);
         // Nur neu malen, wenn sich etwas geändert hat, sonst liefe die Enthüllung noch mal ab.
         if (lokal.liste !== html || !liste.innerHTML) {
           if (liste.innerHTML) liste.classList.add('ruhig');
@@ -201,15 +228,16 @@
 
   function schirm() {
     const s = sp(), nr = `${Kiste.stand.code}-${Kiste.stand.spielId}-${s.runde}`;
-    if (runde !== nr) { runde = nr; clearTimeout(tippTimer); lokal = { text: '', tippt: false, wahl: {}, paar: [], liste: '' }; }
+    if (runde !== nr) { runde = nr; clearTimeout(tippTimer); lokal = { text: '', tippt: false, wahl: {}, liebling: null, paar: [], liste: '' }; }
     if (s.phase === 'aufloesung') return aufloesung();
     if (!s.dabei || fertigIch()) return warten();
-    return s.phase === 'schreiben' ? schreiben() : raten();
+    return s.phase === 'schreiben' ? schreiben() : istRat() ? liebling() : raten();
   }
   function zeitUm() {
     if (!Kiste.stand?.laeuft || !sp().dabei || fertigIch()) return;
     if (sp().phase === 'schreiben' && lokal.text.trim()) sende('antwort', { text: lokal.text });
-    if (sp().phase === 'raten') sende('raten', { wahl: lokal.wahl });
+    if (sp().phase === 'raten' && istRat()) { if (lokal.liebling != null) sende('liebling', { nr: lokal.liebling }); }
+    else if (sp().phase === 'raten') sende('raten', { wahl: lokal.wahl });
   }
 
   Kiste.spiele['wer-hats-geschrieben'] = {
@@ -224,6 +252,13 @@
     satz: 'Schreib, was alle anderen schreiben.',
     schritte: ['Ein Begriff erscheint.', 'Schreib das Wort, das wohl alle nehmen.', 'Nur gleiche Wörter bringen Punkte.'],
     punkte: '50 für jeden, der dasselbe hat wie du.',
+    lobby, lobbyNeu, schirm, zeitUm,
+  };
+  Kiste.spiele['schlechter-rat'] = {
+    name: 'Schlechter Rat',
+    satz: 'Wer gibt den miesesten Tipp?',
+    schritte: ['Jemand hat ein Problem.', 'Schreib anonym den schlechtesten Rat, der dir einfällt.', 'Wählt euren Liebling. Der eigene zählt nicht.'],
+    punkte: '100 für jede Stimme, die dein Rat bekommt.',
     lobby, lobbyNeu, schirm, zeitUm,
   };
 })();

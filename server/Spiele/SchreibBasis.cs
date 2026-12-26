@@ -4,7 +4,7 @@ using System.Text.Json;
 namespace Krawallkiste;
 
 /// <summary>
-/// Was "Wer hat's geschrieben?", "Gleicher Gedanke" und "Ganz klar du!" gemeinsam haben: Alle antworten gleichzeitig auf dieselbe Aufgabe.
+/// Was "Wer hat's geschrieben?", "Gleicher Gedanke", "Ganz klar du!" und "Schlechter Rat" gemeinsam haben: Alle antworten gleichzeitig auf dieselbe Aufgabe.
 /// Ablauf: Schreiben -> (Raten) -> Aufloesung -> ... -> Ende
 /// </summary>
 public abstract class SchreibBasis : IPartySpiel

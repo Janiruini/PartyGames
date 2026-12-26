@@ -48,5 +48,8 @@ public static class SpieleRegal
         ["geheimzahl"] = _ => new Geheimzahl(),
         ["schon-gesagt"] = _ => new SchonGesagt(),
         ["ganz-klar-du"] = _ => new GanzKlarDu(),
+        ["zeit-imposter"] = _ => new ZeitImposter(),
+        ["schlechter-rat"] = _ => new SchlechterRat(),
+        ["rangliste"] = _ => new Rangliste(),
     };
 }

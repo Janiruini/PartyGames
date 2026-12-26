@@ -95,3 +95,9 @@
 .farben button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--feld); font-size: .95rem; font-weight: 700; }
 .farben i { width: 14px; height: 14px; border-radius: 50%; }
 .farben [aria-pressed=true] { background: var(--tinte); color: var(--blatt); }
+
+/* Zeit-Imposter */
+.stoppuhr { width: min(64vw, 250px); aspect-ratio: 1; margin: 6px auto; border-radius: 50%; background: #7edba6; color: #23203a; box-shadow: inset 0 0 0 8px #23203a; font-size: 2.6rem; font-weight: 800; letter-spacing: -.02em; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.stoppuhr.laeuft { background: #f0543c; color: #fff; }
+.stoppuhr:disabled { opacity: .5; }
+[data-licht=dunkel] .stoppuhr { box-shadow: inset 0 0 0 8px #fdf3e1; }

@@ -1,0 +1,419 @@
+[
+ {
+  "id": "pizza",
+  "name": "Pizzabeläge",
+  "texte": [
+   "Salami",
+   "Ananas",
+   "Thunfisch",
+   "Pilze",
+   "Sardellen",
+   "Extra Käse",
+   "Oliven",
+   "Schinken",
+   "Mais",
+   "Peperoni",
+   "Spinat"
+  ]
+ },
+ {
+  "id": "essen",
+  "name": "Fast Food",
+  "texte": [
+   "Döner",
+   "Burger",
+   "Pizza",
+   "Currywurst",
+   "Pommes",
+   "Sushi",
+   "Falafel",
+   "Chicken Nuggets",
+   "Asianudeln",
+   "Wrap"
+  ]
+ },
+ {
+  "id": "haushalt",
+  "name": "Hausarbeit",
+  "texte": [
+   "Klo putzen",
+   "Abwaschen",
+   "Staubsaugen",
+   "Bügeln",
+   "Müll rausbringen",
+   "Fenster putzen",
+   "Wäsche aufhängen",
+   "Betten beziehen",
+   "Backofen schrubben",
+   "Einkaufen"
+  ]
+ },
+ {
+  "id": "suess",
+  "name": "Süßkram",
+  "texte": [
+   "Schokolade",
+   "Gummibärchen",
+   "Lakritz",
+   "Marzipan",
+   "Eis",
+   "Zuckerwatte",
+   "Kekse",
+   "Chips",
+   "Popcorn",
+   "Karamell"
+  ]
+ },
+ {
+  "id": "urlaub",
+  "name": "Urlaub",
+  "texte": [
+   "Strandurlaub",
+   "Camping",
+   "Städtetrip",
+   "Kreuzfahrt",
+   "Skiurlaub",
+   "Wandern",
+   "All-inclusive-Hotel",
+   "Roadtrip",
+   "Festival",
+   "Zu Hause bleiben"
+  ]
+ },
+ {
+  "id": "freizeit",
+  "name": "Freitagabend",
+  "texte": [
+   "Club",
+   "Netflix auf der Couch",
+   "Kneipe",
+   "Spieleabend",
+   "Kino",
+   "Karaoke",
+   "Früh schlafen",
+   "Essen gehen",
+   "Hausparty",
+   "Zocken"
+  ]
+ },
+ {
+  "id": "sport",
+  "name": "Sport",
+  "texte": [
+   "Joggen",
+   "Schwimmen",
+   "Fußball",
+   "Yoga",
+   "Klettern",
+   "Tennis",
+   "Krafttraining",
+   "Radfahren",
+   "Tanzen",
+   "Boxen"
+  ]
+ },
+ {
+  "id": "tiere",
+  "name": "Als Haustier",
+  "texte": [
+   "Hund",
+   "Katze",
+   "Schlange",
+   "Hamster",
+   "Papagei",
+   "Vogelspinne",
+   "Schildkröte",
+   "Pony",
+   "Goldfisch",
+   "Schwein"
+  ]
+ },
+ {
+  "id": "nerv",
+  "name": "Was nervt",
+  "texte": [
+   "Stau",
+   "Kalter Kaffee",
+   "Schlechtes WLAN",
+   "Laute Nachbarn",
+   "Montage",
+   "Warteschlangen",
+   "Nasse Socken",
+   "Mücken",
+   "Werbung",
+   "Spoiler"
+  ]
+ },
+ {
+  "id": "angst",
+  "name": "Mutprobe",
+  "texte": [
+   "Fallschirmsprung",
+   "Horrorhaus",
+   "Vor tausend Leuten singen",
+   "Nacht im Wald",
+   "Achterbahn",
+   "Mit Haien tauchen",
+   "Glatze rasieren",
+   "Skorpion essen",
+   "Eisbaden",
+   "Blind Date"
+  ]
+ },
+ {
+  "id": "musik",
+  "name": "Musik",
+  "texte": [
+   "Schlager",
+   "Hip-Hop",
+   "Techno",
+   "Rock",
+   "Klassik",
+   "Pop",
+   "Metal",
+   "Reggae",
+   "Jazz",
+   "Volksmusik"
+  ]
+ },
+ {
+  "id": "schule",
+  "name": "Schulfächer",
+  "texte": [
+   "Mathe",
+   "Sport",
+   "Kunst",
+   "Deutsch",
+   "Physik",
+   "Geschichte",
+   "Englisch",
+   "Musik",
+   "Chemie",
+   "Religion"
+  ]
+ },
+ {
+  "id": "fruehstueck",
+  "name": "Frühstück",
+  "texte": [
+   "Müsli",
+   "Rührei",
+   "Brötchen mit Käse",
+   "Croissant",
+   "Pfannkuchen",
+   "Nutellabrot",
+   "Kalte Pizza",
+   "Obstsalat",
+   "Nur Kaffee",
+   "Mettbrötchen"
+  ]
+ },
+ {
+  "id": "wetter",
+  "name": "Wetter",
+  "texte": [
+   "Hitzewelle",
+   "Schnee",
+   "Gewitter",
+   "Nieselregen",
+   "Sturm",
+   "Nebel",
+   "Frühlingssonne",
+   "Goldener Herbst",
+   "Schwüle Nacht",
+   "Frost mit Sonne"
+  ]
+ },
+ {
+  "id": "date",
+  "name": "Erstes Date",
+  "texte": [
+   "Kino",
+   "Kochen",
+   "Minigolf",
+   "Spaziergang",
+   "Escape Room",
+   "Zoo",
+   "Museum",
+   "Cocktailbar",
+   "Kletterhalle",
+   "Picknick"
+  ]
+ },
+ {
+  "id": "getraenke",
+  "name": "Getränke",
+  "texte": [
+   "Wasser",
+   "Cola",
+   "Bier",
+   "Kaffee",
+   "Tee",
+   "Energydrink",
+   "Apfelschorle",
+   "Wein",
+   "Milch",
+   "Tomatensaft"
+  ]
+ },
+ {
+  "id": "gemuese",
+  "name": "Gemüse",
+  "texte": [
+   "Brokkoli",
+   "Rosenkohl",
+   "Karotte",
+   "Gurke",
+   "Paprika",
+   "Spinat",
+   "Aubergine",
+   "Mais",
+   "Rote Bete",
+   "Tomate"
+  ]
+ },
+ {
+  "id": "film",
+  "name": "Filmabend",
+  "texte": [
+   "Horror",
+   "Komödie",
+   "Liebesfilm",
+   "Actionfilm",
+   "Dokumentation",
+   "Zeichentrick",
+   "Krimi",
+   "Musical",
+   "Science-Fiction",
+   "Kriegsfilm"
+  ]
+ },
+ {
+  "id": "beruf",
+  "name": "Traumberufe",
+  "texte": [
+   "Pilot",
+   "Lehrer",
+   "Koch",
+   "Tierärztin",
+   "Müllabfuhr",
+   "Schauspielerin",
+   "Polizist",
+   "Bestatter",
+   "Influencer",
+   "Astronautin"
+  ]
+ },
+ {
+  "id": "kraft",
+  "name": "Superkräfte",
+  "texte": [
+   "Fliegen",
+   "Unsichtbar sein",
+   "Gedanken lesen",
+   "Zeit anhalten",
+   "Superstark sein",
+   "Mit Tieren reden",
+   "Teleportieren",
+   "Nie schlafen müssen",
+   "In die Zukunft sehen",
+   "Unter Wasser atmen"
+  ]
+ },
+ {
+  "id": "geruch",
+  "name": "Gerüche",
+  "texte": [
+   "Benzin",
+   "Frisches Brot",
+   "Neues Auto",
+   "Gemähtes Gras",
+   "Zwiebeln",
+   "Kaffee",
+   "Schwimmbad",
+   "Knoblauch",
+   "Regen auf Asphalt",
+   "Filzstifte"
+  ]
+ },
+ {
+  "id": "wohnen",
+  "name": "Traumhaus",
+  "texte": [
+   "Pool",
+   "Kino im Keller",
+   "Riesenküche",
+   "Sauna",
+   "Dachterrasse",
+   "Geheimgang",
+   "Garten",
+   "Bibliothek",
+   "Begehbarer Kleiderschrank",
+   "Rutsche statt Treppe"
+  ]
+ },
+ {
+  "id": "handy",
+  "name": "Ohne geht nicht",
+  "texte": [
+   "Handy",
+   "Kaffee",
+   "Auto",
+   "Dusche",
+   "Musik",
+   "Freunde",
+   "Schokolade",
+   "Bett",
+   "Internet",
+   "Sonne"
+  ]
+ },
+ {
+  "id": "peinlich",
+  "name": "Lieber nicht",
+  "texte": [
+   "In der Öffentlichkeit hinfallen",
+   "Den falschen Namen sagen",
+   "Mit offener Hose rumlaufen",
+   "Laut im Kino niesen",
+   "Beim Lästern erwischt werden",
+   "Die eigene Stimme hören",
+   "Mama im Klassenchat",
+   "Vor allen weinen",
+   "Ohne Geld an der Kasse stehen",
+   "Handy klingelt im Theater"
+  ]
+ },
+ {
+  "id": "party",
+  "name": "Auf der Party",
+  "texte": [
+   "Tanzen",
+   "Büfett plündern",
+   "Tiefe Gespräche",
+   "DJ sein",
+   "Trinkspiele",
+   "Selfies machen",
+   "Neue Leute kennenlernen",
+   "Früh gehen",
+   "Aufräumen helfen",
+   "Mit der Katze kuscheln"
+  ]
+ },
+ {
+  "id": "winter",
+  "name": "Weihnachten",
+  "texte": [
+   "Plätzchen backen",
+   "Geschenke auspacken",
+   "Familienbesuch",
+   "Weihnachtsmarkt",
+   "Weihnachtslieder",
+   "Baum schmücken",
+   "Festessen",
+   "Geschenke kaufen",
+   "Weihnachtsfilme",
+   "Schneemann bauen"
+  ]
+ }
+]

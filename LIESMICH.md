@@ -35,6 +35,8 @@ Fragen für Wer hat's geschrieben? und Begriffe für Gleicher Gedanke stehen in 
 Die Fragevorschläge für Geheimzahl stehen in `data/zettel/skalen.json`, immer nach dem Muster "Ein Tier, von kuschelig bis lebensgefährlich": Das Erste ist die 1, das Letzte die 10.
 Die Kategorien für Schon gesagt! stehen in `data/zettel/aufzaehlen.json`.
 Die Fragen für Ganz klar du! stehen in `data/zettel/leute.json`.
+Die Probleme für Schlechter Rat stehen in `data/zettel/probleme.json`.
+Die Themen für Rangliste stehen in `data/zettel/ranglisten.json`, jedes braucht mindestens fünf Einträge.
 Zeichen-Imposter nimmt dieselben Wörter wie Imposter.
 Was gute Einträge ausmacht, steht in den beiden `data/ANLEITUNG-*.md`.
 

@@ -1,4 +1,4 @@
-/* Wer hat's geschrieben? und Gleicher Gedanke */
+/* Wer hat's geschrieben?, Gleicher Gedanke und Schlechter Rat */
 .blaetter { display: grid; gap: 12px; }
 .blaetter article { background: var(--f); color: #23203a; border-radius: 20px; padding: 14px 16px; }
 .blaetter .wort { font-size: 1.25rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
@@ -17,3 +17,6 @@
 .gruppe.echt .wort { font-size: 1.45rem; }
 .gruppe[aria-pressed=true] { box-shadow: inset 0 0 0 4px var(--tinte); }
 .ruhig > * { animation: none !important; }
+
+/* Schlechter Rat */
+.enthuellung .echt .autor .wort { font-size: 1.3rem; }

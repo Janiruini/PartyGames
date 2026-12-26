@@ -15,6 +15,8 @@ public static class Zettelkasten
     public static readonly ZettelKategorie[] Skalen = Lesen("skalen.json");
     public static readonly ZettelKategorie[] Aufzaehlen = Lesen("aufzaehlen.json");
     public static readonly ZettelKategorie[] Leute = Lesen("leute.json");
+    public static readonly ZettelKategorie[] Probleme = Lesen("probleme.json");
+    public static readonly ZettelKategorie[] Ranglisten = Lesen("ranglisten.json");
 
     private static ZettelKategorie[] Lesen(string datei)
     {

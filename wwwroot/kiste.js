@@ -226,7 +226,7 @@ const Kiste = (() => {
   aktionen.neuesession = () => { if (confirm('Alle Punkte und Siege der Session löschen?')) sende('neuesession'); };
 
   // ---------- Lobby ----------
-  const reihenfolge = ['glatt-gelogen', 'wort-imposter', 'zeichen-imposter', 'circa-imposter', 'wer-hats-geschrieben', 'gleicher-gedanke', 'geheimzahl', 'schon-gesagt'];
+  const reihenfolge = ['glatt-gelogen', 'wort-imposter', 'zeichen-imposter', 'circa-imposter', 'wer-hats-geschrieben', 'gleicher-gedanke', 'geheimzahl', 'schon-gesagt', 'ganz-klar-du'];
   function link() {
     const lokal = ['localhost', '127.0.0.1'].includes(location.hostname);
     const basis = stand.teilen?.startsWith('https') || lokal ? stand.teilen || location.origin : location.origin;

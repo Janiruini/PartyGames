@@ -1,0 +1,6 @@
+/* Ganz klar du! */
+.gk-leute { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 9px; }
+.gk-leute button { min-width: 0; padding: 12px 6px 10px; border-radius: 18px; background: var(--feld); font-weight: 700; line-height: 1.2; transition: transform .15s; }
+.gk-leute .figur { width: 62px; margin: 0 auto 6px; }
+.gk-leute span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gk-leute [aria-pressed=true] { background: var(--tinte); color: var(--blatt); transform: scale(1.04); }

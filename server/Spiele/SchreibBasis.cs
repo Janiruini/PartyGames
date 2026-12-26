@@ -4,7 +4,7 @@ using System.Text.Json;
 namespace Krawallkiste;
 
 /// <summary>
-/// Was "Wer hat's geschrieben?" und "Gleicher Gedanke" gemeinsam haben: Alle schreiben gleichzeitig etwas zur selben Aufgabe.
+/// Was "Wer hat's geschrieben?", "Gleicher Gedanke" und "Ganz klar du!" gemeinsam haben: Alle antworten gleichzeitig auf dieselbe Aufgabe.
 /// Ablauf: Schreiben -> (Raten) -> Aufloesung -> ... -> Ende
 /// </summary>
 public abstract class SchreibBasis : IPartySpiel
@@ -34,6 +34,7 @@ public abstract class SchreibBasis : IPartySpiel
     private DateTime? _bis;
 
     protected Zettel Aktuell => _zettel[_runde];
+    protected int Runde => _runde + 1;
 
     // Das unterscheidet die Spiele
     protected abstract ZettelKategorie[] Kasten { get; }

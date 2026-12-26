@@ -1,0 +1,181 @@
+[
+ {
+  "id": "alltag",
+  "name": "Alltag",
+  "texte": [
+   "Wer kommt sogar zur eigenen Beerdigung zu spät?",
+   "Wer drückt morgens am häufigsten auf Schlummern?",
+   "Wer hat die meisten ungelesenen Mails?",
+   "Wer verläuft sich trotz Navi?",
+   "Wer sucht die Brille, die auf der Nase sitzt?",
+   "Wer hat die wildeste Sockenschublade?",
+   "Wer redet heimlich mit den Zimmerpflanzen?",
+   "Wer lässt jede Zimmerpflanze sterben?",
+   "Wer würde beim Umzug nur den Lampenschirm tragen?",
+   "Wer schläft an den unmöglichsten Orten ein?",
+   "Wer sagt „bin gleich da“ und steht noch unter der Dusche?",
+   "Wer singt am lautesten im Auto?",
+   "Wer schmeißt Pfandflaschen weg, statt sie wegzubringen?",
+   "Wer hat einen Stuhl nur für halb getragene Klamotten?",
+   "Wer liest nie die Anleitung und hat am Ende Schrauben übrig?",
+   "Wer flucht am schönsten beim Autofahren?",
+   "Wer braucht im Bad am längsten?",
+   "Wer putzt nur, wenn Besuch kommt?"
+  ]
+ },
+ {
+  "id": "essen",
+  "name": "Essen",
+  "texte": [
+   "Wer isst am meisten Kekse?",
+   "Wer bestellt „nur einen Salat“ und klaut dann allen die Pommes?",
+   "Wer lässt sogar Nudelwasser anbrennen?",
+   "Wer isst nachts um drei direkt aus dem Kühlschrank?",
+   "Wer würde für den letzten Dönerbissen Freundschaften beenden?",
+   "Wer stellt die leere Packung zurück in den Schrank?",
+   "Wer fotografiert das Essen, bis es kalt ist?",
+   "Wer hält Ketchup für ein Gemüse?",
+   "Wer isst etwas, das schon auf dem Boden lag?",
+   "Wer behauptet, scharf sei kein Problem, und weint dann?",
+   "Wer überlebt eine Woche nur mit Tiefkühlpizza?",
+   "Wer braucht im Restaurant am längsten zum Bestellen?",
+   "Wer riecht an der abgelaufenen Milch und trinkt sie trotzdem?",
+   "Wer hat immer irgendwo einen geheimen Snack?",
+   "Wer würde bei einem Buffet Hausverbot bekommen?",
+   "Wer wird unausstehlich, wenn das Essen zu spät kommt?"
+  ]
+ },
+ {
+  "id": "party",
+  "name": "Party",
+  "texte": [
+   "Wer tanzt als Erstes auf dem Tisch?",
+   "Wer verschwindet von der Party, ohne tschüss zu sagen?",
+   "Wer weint um vier Uhr morgens in den Armen eines Fremden?",
+   "Wer wacht mit einem Verkehrsschild im Bett auf?",
+   "Wer reißt die Musikanlage an sich und gibt sie nie wieder her?",
+   "Wer sagt „nur ein Getränk“ und kommt am nächsten Mittag heim?",
+   "Wer freundet sich auf dem Klo mit der halben Party an?",
+   "Wer sitzt auf der Party nur beim Hund?",
+   "Wer erzählt dieselbe Geschichte zum zehnten Mal?",
+   "Wer verliert als Erstes die Jacke, das Handy und die Würde?",
+   "Wer singt Karaoke, obwohl das Gerät längst aus ist?",
+   "Wer wird vom Türsteher als Einziges nicht reingelassen?",
+   "Wer liegt um zehn schon im Bett?",
+   "Wer macht aus einem Spieleabend einen Krieg?",
+   "Wer bringt zur Mitbringparty nur Hunger mit?",
+   "Wer hält auf einer fremden Hochzeit spontan eine Rede?"
+  ]
+ },
+ {
+  "id": "liebe",
+  "name": "Liebe & Dating",
+  "texte": [
+   "Wer schreibt aus Versehen der falschen Person „Ich liebe dich“?",
+   "Wer verliebt sich im Supermarkt an der Kasse?",
+   "Wer plant nach dem ersten Date schon die Hochzeit?",
+   "Wer hat den schlechtesten Anmachspruch?",
+   "Wer liest eine Nachricht und antwortet drei Wochen später?",
+   "Wer merkt als Letztes, dass gerade geflirtet wird?",
+   "Wer bringt zum ersten Date die eigene Mutter mit?",
+   "Wer schickt dem Ex noch Geburtstagsgrüße?",
+   "Wer liked beim Stalken aus Versehen ein Bild von vor sechs Jahren?",
+   "Wer heiratet spontan in Las Vegas?",
+   "Wer wird zuerst zum dritten Mal geschieden?",
+   "Wer hat die nervigsten Kosenamen?",
+   "Wer macht per Sprachnachricht Schluss?",
+   "Wer gibt die besten Beziehungstipps und ist selbst Single?",
+   "Wer weint bei jedem Liebesfilm?",
+   "Wer würde sich für eine Datingshow bewerben?"
+  ]
+ },
+ {
+  "id": "peinlich",
+  "name": "Peinlich",
+  "texte": [
+   "Wer winkt zurück, obwohl gar nicht gewinkt wurde?",
+   "Wer drückt eine Minute gegen eine Tür, auf der „Ziehen“ steht?",
+   "Wer nennt die Lehrerin oder den Chef aus Versehen Mama?",
+   "Wer lästert, während die Person direkt dahintersteht?",
+   "Wer lacht auf einer Beerdigung?",
+   "Wer übt Streitgespräche unter der Dusche?",
+   "Wer googelt den eigenen Namen?",
+   "Wer hat das peinlichste alte Profilbild?",
+   "Wer pupst im Fahrstuhl und schaut empört die anderen an?",
+   "Wer vergisst einen Namen fünf Sekunden nach der Vorstellung?",
+   "Wer stolpert über die eigenen Füße und schaut dann böse den Boden an?",
+   "Wer kommt mit zwei verschiedenen Schuhen zur Arbeit?",
+   "Wer hat im Videocall vergessen, dass die Kamera an ist?",
+   "Wer lacht über die eigenen Witze am lautesten?",
+   "Wer rennt gegen eine frisch geputzte Glastür?",
+   "Wer posiert heimlich vor jedem Schaufenster?"
+  ]
+ },
+ {
+  "id": "chaos",
+  "name": "Chaos & Katastrophen",
+  "texte": [
+   "Wer stirbt im Horrorfilm als Erstes?",
+   "Wer überlebt die Zombieapokalypse aus purem Zufall?",
+   "Wer landet aus Versehen im Gefängnis?",
+   "Wer verrät im Verhör nach zehn Sekunden alles?",
+   "Wer würde bei einem Bankraub den eigenen Ausweis verlieren?",
+   "Wer setzt beim Kerzenanzünden die Küche in Brand?",
+   "Wer fällt auf eine Mail von einem reichen Prinzen rein?",
+   "Wer gründet aus Versehen eine Sekte?",
+   "Wer wird von einer Gans verfolgt?",
+   "Wer steigt in den falschen Flieger und bleibt dann einfach dort?",
+   "Wer würde auf der einsamen Insel einen Ball heiraten?",
+   "Wer zerlegt beim Glühbirnenwechsel das ganze Haus?",
+   "Wer kauft nachts betrunken ein Pony?",
+   "Wer würde sich mit einem Automaten prügeln?",
+   "Wer verliert einen Streit gegen ein Kleinkind?",
+   "Wer flieht vor einer Spinne aus der eigenen Wohnung?",
+   "Wer würde von Aliens entführt und wieder zurückgebracht?"
+  ]
+ },
+ {
+  "id": "zukunft",
+  "name": "Zukunft & Ruhm",
+  "texte": [
+   "Wer wird zuerst Millionär und erzählt es niemandem?",
+   "Wer gewinnt im Lotto und ist nach einer Woche pleite?",
+   "Wer wird mit einem völlig dummen Video berühmt?",
+   "Wer landet im Trash-TV?",
+   "Wer hat mit achtzig noch einen Nasenring?",
+   "Wer lebt irgendwann mit zwölf Katzen zusammen?",
+   "Wer wird Bundeskanzler, nur wegen einer verlorenen Wette?",
+   "Wer wandert aus und verkauft Kokosnüsse am Strand?",
+   "Wer schreibt ein Buch über sich selbst?",
+   "Wer wird der strengste Elternteil?",
+   "Wer brüllt im Alter Kinder vom Rasen?",
+   "Wer bekommt eine Statue, und keiner weiß, wofür?",
+   "Wer erfindet etwas völlig Nutzloses und wird damit reich?",
+   "Wer ist heimlich in einem Geheimdienst?",
+   "Wer stellt einen Weltrekord auf, den keiner haben will?",
+   "Wer verkauft irgendwann uns alle für ein gutes Angebot?"
+  ]
+ },
+ {
+  "id": "handy",
+  "name": "Handy & Internet",
+  "texte": [
+   "Wer schickt Sprachnachrichten in Podcastlänge?",
+   "Wer hat immer nur zwei Prozent Akku?",
+   "Wer tippt am meisten in den Gruppenchat, ohne dass jemand antwortet?",
+   "Wer schreibt „haha“ mit völlig ernstem Gesicht?",
+   "Wer lässt das Handy ins Klo fallen?",
+   "Wer streitet mit Fremden in den Kommentaren?",
+   "Wer hat zehntausend Fotos und löscht kein einziges?",
+   "Wer benutzt überall dasselbe Passwort?",
+   "Wer schaut nur ein kurzes Video und ist drei Stunden später noch dran?",
+   "Wer bestellt nachts Sachen, die kein Mensch braucht?",
+   "Wer schickt den Screenshot an genau die Person, um die es geht?",
+   "Wer antwortet nur mit Emojis?",
+   "Wer hat noch den Klingelton von früher?",
+   "Wer googelt drei Symptome und verabschiedet sich dann von allen?",
+   "Wer fragt den Chatbot um Rat, bevor es Freunde erfahren?",
+   "Wer würde ohne WLAN keinen Tag überleben?"
+  ]
+ }
+]
